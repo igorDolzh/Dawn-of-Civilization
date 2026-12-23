@@ -21165,7 +21165,7 @@
 					<bTerrainImpassable>1</bTerrainImpassable>
 				</TerrainImpassable>
 			</TerrainImpassables>
-			<iBaseDiscover>100</iBaseDiscover>
+			<iBaseDiscover>0</iBaseDiscover>
 			<iDiscoverMultiplier>0</iDiscoverMultiplier>
 			<iAsset>5</iAsset>
 			<UnitMeshGroups>
@@ -21236,7 +21236,7 @@
 					<bTerrainImpassable>1</bTerrainImpassable>
 				</TerrainImpassable>
 			</TerrainImpassables>
-			<iBaseDiscover>100</iBaseDiscover>
+			<iBaseDiscover>0</iBaseDiscover>
 			<iDiscoverMultiplier>0</iDiscoverMultiplier>
 			<iGreatWorkCulture>4000</iGreatWorkCulture>
 			<iAsset>5</iAsset>
@@ -21309,8 +21309,8 @@
 					<bTerrainImpassable>1</bTerrainImpassable>
 				</TerrainImpassable>
 			</TerrainImpassables>
-			<iBaseDiscover>150</iBaseDiscover>
-			<iDiscoverMultiplier>1</iDiscoverMultiplier>
+			<iBaseDiscover>0</iBaseDiscover>
+			<iDiscoverMultiplier>0</iDiscoverMultiplier>
 			<iAsset>5</iAsset>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
@@ -21378,7 +21378,7 @@
 					<bTerrainImpassable>1</bTerrainImpassable>
 				</TerrainImpassable>
 			</TerrainImpassables>
-			<iBaseDiscover>100</iBaseDiscover>
+			<iBaseDiscover>0</iBaseDiscover>
 			<iDiscoverMultiplier>0</iDiscoverMultiplier>
 			<iBaseTrade>500</iBaseTrade>
 			<iTradeMultiplier>200</iTradeMultiplier>
@@ -21458,7 +21458,7 @@
 					<bTerrainImpassable>1</bTerrainImpassable>
 				</TerrainImpassable>
 			</TerrainImpassables>
-			<iBaseDiscover>100</iBaseDiscover>
+			<iBaseDiscover>0</iBaseDiscover>
 			<iDiscoverMultiplier>0</iDiscoverMultiplier>
 			<iBaseHurry>500</iBaseHurry>
 			<iHurryMultiplier>20</iHurryMultiplier>
@@ -21537,7 +21537,7 @@
 					<bTerrainImpassable>1</bTerrainImpassable>
 				</TerrainImpassable>
 			</TerrainImpassables>
-			<iBaseDiscover>100</iBaseDiscover>
+			<iBaseDiscover>0</iBaseDiscover>
 			<iDiscoverMultiplier>0</iDiscoverMultiplier>
 			<iAsset>5</iAsset>
 			<UnitMeshGroups>
@@ -21913,7 +21913,7 @@
 					<bTerrainImpassable>1</bTerrainImpassable>
 				</TerrainImpassable>
 			</TerrainImpassables>
-			<iBaseDiscover>100</iBaseDiscover>
+			<iBaseDiscover>0</iBaseDiscover>
 			<iDiscoverMultiplier>0</iDiscoverMultiplier>
 			<iAsset>5</iAsset>
 			<UnitMeshGroups>
@@ -21985,7 +21985,7 @@
 					<bTerrainImpassable>1</bTerrainImpassable>
 				</TerrainImpassable>
 			</TerrainImpassables>
-			<iBaseDiscover>100</iBaseDiscover>
+			<iBaseDiscover>0</iBaseDiscover>
 			<iDiscoverMultiplier>0</iDiscoverMultiplier>
 			<iGreatWorkCulture>4000</iGreatWorkCulture>
 			<iAsset>5</iAsset>
@@ -22059,8 +22059,8 @@
 					<bTerrainImpassable>1</bTerrainImpassable>
 				</TerrainImpassable>
 			</TerrainImpassables>
-			<iBaseDiscover>150</iBaseDiscover>
-			<iDiscoverMultiplier>1</iDiscoverMultiplier>
+			<iBaseDiscover>0</iBaseDiscover>
+			<iDiscoverMultiplier>0</iDiscoverMultiplier>
 			<iAsset>5</iAsset>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
@@ -22129,7 +22129,7 @@
 					<bTerrainImpassable>1</bTerrainImpassable>
 				</TerrainImpassable>
 			</TerrainImpassables>
-			<iBaseDiscover>100</iBaseDiscover>
+			<iBaseDiscover>0</iBaseDiscover>
 			<iDiscoverMultiplier>0</iDiscoverMultiplier>
 			<iBaseTrade>500</iBaseTrade>
 			<iTradeMultiplier>200</iTradeMultiplier>
@@ -22210,7 +22210,7 @@
 					<bTerrainImpassable>1</bTerrainImpassable>
 				</TerrainImpassable>
 			</TerrainImpassables>
-			<iBaseDiscover>100</iBaseDiscover>
+			<iBaseDiscover>0</iBaseDiscover>
 			<iDiscoverMultiplier>0</iDiscoverMultiplier>
 			<iBaseHurry>500</iBaseHurry>
 			<iHurryMultiplier>20</iHurryMultiplier>
@@ -22290,7 +22290,7 @@
 					<bTerrainImpassable>1</bTerrainImpassable>
 				</TerrainImpassable>
 			</TerrainImpassables>
-			<iBaseDiscover>100</iBaseDiscover>
+			<iBaseDiscover>0</iBaseDiscover>
 			<iDiscoverMultiplier>0</iDiscoverMultiplier>
 			<iAsset>5</iAsset>
 			<UnitMeshGroups>
