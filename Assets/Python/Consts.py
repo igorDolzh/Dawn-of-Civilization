@@ -32,34 +32,20 @@ iPhoenicia = iCarthage
 
 # Civilizations that are defined but held out of play.
 #
-# CvPlot allocates its per-plot civilization arrays as byte[NUM_CIVS], and the shipped DLL was
-# built with NUM_CIVS 69. Passing it a civilization index at or above that writes past the end of
-# the array - CvPlot::setSettlerValue has only an FAssertMsg, which is compiled out of a release
-# build, so there is no bounds check. These forty sit at indices 74 to 113 and take the game down
-# with "RuntimeError: unidentifiable C++ exception" as soon as Rise.initMaps runs.
+# CvPlot allocates its per-plot civilization arrays as byte[NUM_CIVS] with no bounds check in a
+# release build, so a civilization index at or above NUM_CIVS writes past the end of the array and
+# takes the game down with "RuntimeError: unidentifiable C++ exception" as soon as Rise.initMaps
+# runs. For as long as the shipped DLL was built with NUM_CIVS 69, the forty civilizations at
+# indices 74 to 113 had to sit in this list.
 #
-# Indices 69 to 73 are also at or above the limit, but they are Independent, Independent2, Native,
-# Minor and Barbarian, and none of them appears in lBirthOrder, so no civilization index in that
-# range is ever handed to a settler or war map. Verified by walking lBirthOrder minus this list:
-# the highest index that reaches the DLL is 68.
+# The DLL is now built from CvGameCoreDLL with NUM_CIVS 114, which covers every civilization, so the
+# list is empty. It stays, and so do the checks against it in Rise, Core and Secession, so that a
+# civilization can still be held out of play by naming it here.
 #
-# Nothing is deleted. Their constants, XML, areas, leaders, unique powers, city names and settler
-# maps all remain, and none of the shipped scenarios seats any of them. They are simply skipped
-# where a civilization index would reach the DLL: births and settler/war maps in Rise.
-#
-# lBirthOrder itself is deliberately left whole. lCivOrder is lBirthOrder plus the five special
+# lBirthOrder is deliberately never shortened for this. lCivOrder is lBirthOrder plus the special
 # civilizations and its position is what indexes the fourteen 112-entry tables in Modifiers, so
-# shrinking it would silently shift every modifier after the first disabled civilization.
-#
-# To re-enable: rebuild the DLL from CvGameCoreDLL, whose NUM_CIVS is now 114, and empty this list.
-lDisabledCivs = [
-	iAshanti, iGeorgia, iHaiti, iZimbabwe, iMaori, iSouthAfrica, iSwitzerland, iHungary,
-	iBulgaria, iPhilippines, iIsrael, iTaiwan, iSingapore, iBangladesh, iIraq, iNigeria,
-	iAlgeria, iUkraine, iKazakhstan, iUAE,
-	# collapse-born, see lCollapseCivs - disabled with the rest until the DLL is rebuilt
-	iSerbia, iRomania, iBohemia, iLithuania, iFinland, iIreland, iScotland, iArmenia, iSyria, iAfghanistan,
-	iUzbekistan, iSriLanka, iNepal, iSenegal, iSudan, iKenya, iMadagascar, iCuba, iChile, iVenezuela,
-]
+# shrinking it would silently shift every modifier after the first civilization removed.
+lDisabledCivs = []
 
 
 lBirthOrder = [
@@ -924,7 +910,9 @@ iZulu : 30,
 iNativeAmericans : 15,
 iMaori : 20,
 iSouthAfrica : 30,
-})
+# the July civilizations were added without an entry, and checkResurrection reads this for any
+# civilization that canRespawn
+}, 30)
 
 dPatienceThreshold = CivDict({
 iEgypt : 30,
