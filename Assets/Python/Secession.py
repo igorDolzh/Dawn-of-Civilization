@@ -58,9 +58,13 @@ def secedeCities(iPlayer, secedingCities, bRazeMinorCities = False):
 			additionalCities = getAdditionalResurrectionCities(iClaimant, secedingCities)
 			resurrectionFromCollapse(iClaimant, claimedCities + additionalCities)
 
-			# a civilization that has now appeared ahead of its date must not be born again on it
 			if player(iClaimant).isAlive():
+				# a civilization that has now appeared ahead of its date must not be born again on it
 				cancelPendingBirth(iClaimant)
+
+				# what breaks away from a collapse is a match for the world, not for its neighbours
+				if bComplete:
+					grantLeadingTechs(slot(iClaimant))
 		
 		# else cities go to minors
 		else:
@@ -192,6 +196,22 @@ def getAppearanceClaim(city):
 
 def canAppearFromCities(iCiv, claimedCities, iCollapsing):
 	return canAppear(iCiv, iCollapsing) and any(city.isCore(iCiv) for city in claimedCities)
+
+def grantLeadingTechs(iPlayer):
+	"""Give a nation just risen from a collapse every technology of the most advanced civilization.
+
+	doResurrection hands out what half of the nation's tech group and neighbours know, which keeps it
+	level with the region it comes back into. That is the wrong measure once one civilization has
+	run far ahead: whatever rises from a collapse starts eras behind the leader and is no threat to it.
+	"""
+	countTechs = lambda p: count(1 for iTech in range(iNumTechs) if team(p).isHasTech(iTech))
+	iLeader = players.major().existing().without(iPlayer).maximum(countTechs)
+	if iLeader is None:
+		return
+
+	for iTech in range(iNumTechs):
+		if team(iLeader).isHasTech(iTech) and not team(iPlayer).isHasTech(iTech):
+			team(iPlayer).setHasTech(iTech, True, iPlayer, False, False)
 
 def cancelPendingBirth(iCiv):
 	for birth in data.births:
