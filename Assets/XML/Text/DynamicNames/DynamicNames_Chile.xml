@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chile -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CHILE_DESC</Tag>
+		<English>The Chileans</English>
+		<French>The Chileans</French>
+		<German>The Chileans</German>
+		<Italian>The Chileans</Italian>
+		<Spanish>The Chileans</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CHILE_PEOPLES</Tag>
+		<English>Chilean Peoples</English>
+		<French>Chilean Peoples</French>
+		<German>Chilean Peoples</German>
+		<Italian>Chilean Peoples</Italian>
+		<Spanish>Chilean Peoples</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CHILE_ADJECTIVE</Tag>
+		<English>Chilean</English>
+		<French>Chilean</French>
+		<German>Chilean</German>
+		<Italian>Chilean</Italian>
+		<Spanish>Chilean</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CHILE_SHORT_DESC</Tag>
+		<English>Chile</English>
+		<French>Chile</French>
+		<German>Chile</German>
+		<Italian>Chile</Italian>
+		<Spanish>Chile</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CHILE_PEDIA</Tag>
+		<English>Chile appears only when an empire holding its homeland collapses.</English>
+		<French>Chile appears only when an empire holding its homeland collapses.</French>
+		<German>Chile appears only when an empire holding its homeland collapses.</German>
+		<Italian>Chile appears only when an empire holding its homeland collapses.</Italian>
+		<Spanish>Chile appears only when an empire holding its homeland collapses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CHILE_DEFAULT</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CHILE_REPUBLIC</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CHILE_COMMUNIST</Tag>
+		<English>People's Republic of %s1</English>
+		<French>People's Republic of %s1</French>
+		<German>People's Republic of %s1</German>
+		<Italian>People's Republic of %s1</Italian>
+		<Spanish>People's Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CHILE_FASCIST</Tag>
+		<English>%s2 State</English>
+		<French>%s2 State</French>
+		<German>%s2 State</German>
+		<Italian>%s2 State</Italian>
+		<Spanish>%s2 State</Spanish>
+	</TEXT>
+</Civ4GameText>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lithuania -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_LITHUANIA_DESC</Tag>
+		<English>The Lithuanians</English>
+		<French>The Lithuanians</French>
+		<German>The Lithuanians</German>
+		<Italian>The Lithuanians</Italian>
+		<Spanish>The Lithuanians</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_LITHUANIA_PEOPLES</Tag>
+		<English>Lithuanian Peoples</English>
+		<French>Lithuanian Peoples</French>
+		<German>Lithuanian Peoples</German>
+		<Italian>Lithuanian Peoples</Italian>
+		<Spanish>Lithuanian Peoples</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_LITHUANIA_ADJECTIVE</Tag>
+		<English>Lithuanian</English>
+		<French>Lithuanian</French>
+		<German>Lithuanian</German>
+		<Italian>Lithuanian</Italian>
+		<Spanish>Lithuanian</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_LITHUANIA_SHORT_DESC</Tag>
+		<English>Lithuania</English>
+		<French>Lithuania</French>
+		<German>Lithuania</German>
+		<Italian>Lithuania</Italian>
+		<Spanish>Lithuania</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_LITHUANIA_PEDIA</Tag>
+		<English>Lithuania appears only when an empire holding its homeland collapses.</English>
+		<French>Lithuania appears only when an empire holding its homeland collapses.</French>
+		<German>Lithuania appears only when an empire holding its homeland collapses.</German>
+		<Italian>Lithuania appears only when an empire holding its homeland collapses.</Italian>
+		<Spanish>Lithuania appears only when an empire holding its homeland collapses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_LITHUANIA_DEFAULT</Tag>
+		<English>Grand Duchy of %s1</English>
+		<French>Grand Duchy of %s1</French>
+		<German>Grand Duchy of %s1</German>
+		<Italian>Grand Duchy of %s1</Italian>
+		<Spanish>Grand Duchy of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_LITHUANIA_REPUBLIC</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_LITHUANIA_COMMUNIST</Tag>
+		<English>People's Republic of %s1</English>
+		<French>People's Republic of %s1</French>
+		<German>People's Republic of %s1</German>
+		<Italian>People's Republic of %s1</Italian>
+		<Spanish>People's Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_LITHUANIA_FASCIST</Tag>
+		<English>%s2 State</English>
+		<French>%s2 State</French>
+		<German>%s2 State</German>
+		<Italian>%s2 State</Italian>
+		<Spanish>%s2 State</Spanish>
+	</TEXT>
+</Civ4GameText>

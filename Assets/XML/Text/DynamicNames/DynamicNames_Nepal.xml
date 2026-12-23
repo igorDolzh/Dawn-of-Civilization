@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nepal -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NEPAL_DESC</Tag>
+		<English>The Nepalese</English>
+		<French>The Nepalese</French>
+		<German>The Nepalese</German>
+		<Italian>The Nepalese</Italian>
+		<Spanish>The Nepalese</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NEPAL_PEOPLES</Tag>
+		<English>Nepalese Peoples</English>
+		<French>Nepalese Peoples</French>
+		<German>Nepalese Peoples</German>
+		<Italian>Nepalese Peoples</Italian>
+		<Spanish>Nepalese Peoples</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NEPAL_ADJECTIVE</Tag>
+		<English>Nepalese</English>
+		<French>Nepalese</French>
+		<German>Nepalese</German>
+		<Italian>Nepalese</Italian>
+		<Spanish>Nepalese</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NEPAL_SHORT_DESC</Tag>
+		<English>Nepal</English>
+		<French>Nepal</French>
+		<German>Nepal</German>
+		<Italian>Nepal</Italian>
+		<Spanish>Nepal</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NEPAL_PEDIA</Tag>
+		<English>Nepal appears only when an empire holding its homeland collapses.</English>
+		<French>Nepal appears only when an empire holding its homeland collapses.</French>
+		<German>Nepal appears only when an empire holding its homeland collapses.</German>
+		<Italian>Nepal appears only when an empire holding its homeland collapses.</Italian>
+		<Spanish>Nepal appears only when an empire holding its homeland collapses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NEPAL_DEFAULT</Tag>
+		<English>Kingdom of %s1</English>
+		<French>Kingdom of %s1</French>
+		<German>Kingdom of %s1</German>
+		<Italian>Kingdom of %s1</Italian>
+		<Spanish>Kingdom of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NEPAL_REPUBLIC</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NEPAL_COMMUNIST</Tag>
+		<English>People's Republic of %s1</English>
+		<French>People's Republic of %s1</French>
+		<German>People's Republic of %s1</German>
+		<Italian>People's Republic of %s1</Italian>
+		<Spanish>People's Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NEPAL_FASCIST</Tag>
+		<English>%s2 State</English>
+		<French>%s2 State</French>
+		<German>%s2 State</German>
+		<Italian>%s2 State</Italian>
+		<Spanish>%s2 State</Spanish>
+	</TEXT>
+</Civ4GameText>

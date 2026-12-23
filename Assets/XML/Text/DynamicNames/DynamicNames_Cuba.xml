@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cuba -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CUBA_DESC</Tag>
+		<English>The Cubans</English>
+		<French>The Cubans</French>
+		<German>The Cubans</German>
+		<Italian>The Cubans</Italian>
+		<Spanish>The Cubans</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CUBA_PEOPLES</Tag>
+		<English>Cuban Peoples</English>
+		<French>Cuban Peoples</French>
+		<German>Cuban Peoples</German>
+		<Italian>Cuban Peoples</Italian>
+		<Spanish>Cuban Peoples</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CUBA_ADJECTIVE</Tag>
+		<English>Cuban</English>
+		<French>Cuban</French>
+		<German>Cuban</German>
+		<Italian>Cuban</Italian>
+		<Spanish>Cuban</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CUBA_SHORT_DESC</Tag>
+		<English>Cuba</English>
+		<French>Cuba</French>
+		<German>Cuba</German>
+		<Italian>Cuba</Italian>
+		<Spanish>Cuba</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CUBA_PEDIA</Tag>
+		<English>Cuba appears only when an empire holding its homeland collapses.</English>
+		<French>Cuba appears only when an empire holding its homeland collapses.</French>
+		<German>Cuba appears only when an empire holding its homeland collapses.</German>
+		<Italian>Cuba appears only when an empire holding its homeland collapses.</Italian>
+		<Spanish>Cuba appears only when an empire holding its homeland collapses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CUBA_DEFAULT</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CUBA_REPUBLIC</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CUBA_COMMUNIST</Tag>
+		<English>People's Republic of %s1</English>
+		<French>People's Republic of %s1</French>
+		<German>People's Republic of %s1</German>
+		<Italian>People's Republic of %s1</Italian>
+		<Spanish>People's Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CUBA_FASCIST</Tag>
+		<English>%s2 State</English>
+		<French>%s2 State</French>
+		<German>%s2 State</German>
+		<Italian>%s2 State</Italian>
+		<Spanish>%s2 State</Spanish>
+	</TEXT>
+</Civ4GameText>

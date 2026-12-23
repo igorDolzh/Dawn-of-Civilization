@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uzbekistan -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UZBEKISTAN_DESC</Tag>
+		<English>The Uzbeks</English>
+		<French>The Uzbeks</French>
+		<German>The Uzbeks</German>
+		<Italian>The Uzbeks</Italian>
+		<Spanish>The Uzbeks</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UZBEKISTAN_PEOPLES</Tag>
+		<English>Uzbek Peoples</English>
+		<French>Uzbek Peoples</French>
+		<German>Uzbek Peoples</German>
+		<Italian>Uzbek Peoples</Italian>
+		<Spanish>Uzbek Peoples</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UZBEKISTAN_ADJECTIVE</Tag>
+		<English>Uzbek</English>
+		<French>Uzbek</French>
+		<German>Uzbek</German>
+		<Italian>Uzbek</Italian>
+		<Spanish>Uzbek</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UZBEKISTAN_SHORT_DESC</Tag>
+		<English>Uzbekistan</English>
+		<French>Uzbekistan</French>
+		<German>Uzbekistan</German>
+		<Italian>Uzbekistan</Italian>
+		<Spanish>Uzbekistan</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UZBEKISTAN_PEDIA</Tag>
+		<English>Uzbekistan appears only when an empire holding its homeland collapses.</English>
+		<French>Uzbekistan appears only when an empire holding its homeland collapses.</French>
+		<German>Uzbekistan appears only when an empire holding its homeland collapses.</German>
+		<Italian>Uzbekistan appears only when an empire holding its homeland collapses.</Italian>
+		<Spanish>Uzbekistan appears only when an empire holding its homeland collapses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UZBEKISTAN_DEFAULT</Tag>
+		<English>Khanate of %s1</English>
+		<French>Khanate of %s1</French>
+		<German>Khanate of %s1</German>
+		<Italian>Khanate of %s1</Italian>
+		<Spanish>Khanate of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UZBEKISTAN_REPUBLIC</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UZBEKISTAN_COMMUNIST</Tag>
+		<English>People's Republic of %s1</English>
+		<French>People's Republic of %s1</French>
+		<German>People's Republic of %s1</German>
+		<Italian>People's Republic of %s1</Italian>
+		<Spanish>People's Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UZBEKISTAN_FASCIST</Tag>
+		<English>%s2 State</English>
+		<French>%s2 State</French>
+		<German>%s2 State</German>
+		<Italian>%s2 State</Italian>
+		<Spanish>%s2 State</Spanish>
+	</TEXT>
+</Civ4GameText>

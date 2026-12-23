@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Romania -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ROMANIA_DESC</Tag>
+		<English>The Romanians</English>
+		<French>The Romanians</French>
+		<German>The Romanians</German>
+		<Italian>The Romanians</Italian>
+		<Spanish>The Romanians</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ROMANIA_PEOPLES</Tag>
+		<English>Romanian Peoples</English>
+		<French>Romanian Peoples</French>
+		<German>Romanian Peoples</German>
+		<Italian>Romanian Peoples</Italian>
+		<Spanish>Romanian Peoples</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ROMANIA_ADJECTIVE</Tag>
+		<English>Romanian</English>
+		<French>Romanian</French>
+		<German>Romanian</German>
+		<Italian>Romanian</Italian>
+		<Spanish>Romanian</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ROMANIA_SHORT_DESC</Tag>
+		<English>Romania</English>
+		<French>Romania</French>
+		<German>Romania</German>
+		<Italian>Romania</Italian>
+		<Spanish>Romania</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ROMANIA_PEDIA</Tag>
+		<English>Romania appears only when an empire holding its homeland collapses.</English>
+		<French>Romania appears only when an empire holding its homeland collapses.</French>
+		<German>Romania appears only when an empire holding its homeland collapses.</German>
+		<Italian>Romania appears only when an empire holding its homeland collapses.</Italian>
+		<Spanish>Romania appears only when an empire holding its homeland collapses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ROMANIA_DEFAULT</Tag>
+		<English>Principality of %s1</English>
+		<French>Principality of %s1</French>
+		<German>Principality of %s1</German>
+		<Italian>Principality of %s1</Italian>
+		<Spanish>Principality of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ROMANIA_REPUBLIC</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ROMANIA_COMMUNIST</Tag>
+		<English>People's Republic of %s1</English>
+		<French>People's Republic of %s1</French>
+		<German>People's Republic of %s1</German>
+		<Italian>People's Republic of %s1</Italian>
+		<Spanish>People's Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ROMANIA_FASCIST</Tag>
+		<English>%s2 State</English>
+		<French>%s2 State</French>
+		<German>%s2 State</German>
+		<Italian>%s2 State</Italian>
+		<Spanish>%s2 State</Spanish>
+	</TEXT>
+</Civ4GameText>

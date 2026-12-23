@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scotland -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SCOTLAND_DESC</Tag>
+		<English>The Scots</English>
+		<French>The Scots</French>
+		<German>The Scots</German>
+		<Italian>The Scots</Italian>
+		<Spanish>The Scots</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SCOTLAND_PEOPLES</Tag>
+		<English>Scottish Peoples</English>
+		<French>Scottish Peoples</French>
+		<German>Scottish Peoples</German>
+		<Italian>Scottish Peoples</Italian>
+		<Spanish>Scottish Peoples</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SCOTLAND_ADJECTIVE</Tag>
+		<English>Scottish</English>
+		<French>Scottish</French>
+		<German>Scottish</German>
+		<Italian>Scottish</Italian>
+		<Spanish>Scottish</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SCOTLAND_SHORT_DESC</Tag>
+		<English>Scotland</English>
+		<French>Scotland</French>
+		<German>Scotland</German>
+		<Italian>Scotland</Italian>
+		<Spanish>Scotland</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SCOTLAND_PEDIA</Tag>
+		<English>Scotland appears only when an empire holding its homeland collapses.</English>
+		<French>Scotland appears only when an empire holding its homeland collapses.</French>
+		<German>Scotland appears only when an empire holding its homeland collapses.</German>
+		<Italian>Scotland appears only when an empire holding its homeland collapses.</Italian>
+		<Spanish>Scotland appears only when an empire holding its homeland collapses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SCOTLAND_DEFAULT</Tag>
+		<English>Kingdom of %s1</English>
+		<French>Kingdom of %s1</French>
+		<German>Kingdom of %s1</German>
+		<Italian>Kingdom of %s1</Italian>
+		<Spanish>Kingdom of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SCOTLAND_REPUBLIC</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SCOTLAND_COMMUNIST</Tag>
+		<English>People's Republic of %s1</English>
+		<French>People's Republic of %s1</French>
+		<German>People's Republic of %s1</German>
+		<Italian>People's Republic of %s1</Italian>
+		<Spanish>People's Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SCOTLAND_FASCIST</Tag>
+		<English>%s2 State</English>
+		<French>%s2 State</French>
+		<German>%s2 State</German>
+		<Italian>%s2 State</Italian>
+		<Spanish>%s2 State</Spanish>
+	</TEXT>
+</Civ4GameText>

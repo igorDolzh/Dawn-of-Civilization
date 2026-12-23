@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Madagascar -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MADAGASCAR_DESC</Tag>
+		<English>The Malagasy</English>
+		<French>The Malagasy</French>
+		<German>The Malagasy</German>
+		<Italian>The Malagasy</Italian>
+		<Spanish>The Malagasy</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MADAGASCAR_PEOPLES</Tag>
+		<English>Malagasy Peoples</English>
+		<French>Malagasy Peoples</French>
+		<German>Malagasy Peoples</German>
+		<Italian>Malagasy Peoples</Italian>
+		<Spanish>Malagasy Peoples</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MADAGASCAR_ADJECTIVE</Tag>
+		<English>Malagasy</English>
+		<French>Malagasy</French>
+		<German>Malagasy</German>
+		<Italian>Malagasy</Italian>
+		<Spanish>Malagasy</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MADAGASCAR_SHORT_DESC</Tag>
+		<English>Madagascar</English>
+		<French>Madagascar</French>
+		<German>Madagascar</German>
+		<Italian>Madagascar</Italian>
+		<Spanish>Madagascar</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MADAGASCAR_PEDIA</Tag>
+		<English>Madagascar appears only when an empire holding its homeland collapses.</English>
+		<French>Madagascar appears only when an empire holding its homeland collapses.</French>
+		<German>Madagascar appears only when an empire holding its homeland collapses.</German>
+		<Italian>Madagascar appears only when an empire holding its homeland collapses.</Italian>
+		<Spanish>Madagascar appears only when an empire holding its homeland collapses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MADAGASCAR_DEFAULT</Tag>
+		<English>Kingdom of %s1</English>
+		<French>Kingdom of %s1</French>
+		<German>Kingdom of %s1</German>
+		<Italian>Kingdom of %s1</Italian>
+		<Spanish>Kingdom of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MADAGASCAR_REPUBLIC</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MADAGASCAR_COMMUNIST</Tag>
+		<English>People's Republic of %s1</English>
+		<French>People's Republic of %s1</French>
+		<German>People's Republic of %s1</German>
+		<Italian>People's Republic of %s1</Italian>
+		<Spanish>People's Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MADAGASCAR_FASCIST</Tag>
+		<English>%s2 State</English>
+		<French>%s2 State</French>
+		<German>%s2 State</German>
+		<Italian>%s2 State</Italian>
+		<Spanish>%s2 State</Spanish>
+	</TEXT>
+</Civ4GameText>

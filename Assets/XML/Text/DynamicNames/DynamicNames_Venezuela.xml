@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Venezuela -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENEZUELA_DESC</Tag>
+		<English>The Venezuelans</English>
+		<French>The Venezuelans</French>
+		<German>The Venezuelans</German>
+		<Italian>The Venezuelans</Italian>
+		<Spanish>The Venezuelans</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENEZUELA_PEOPLES</Tag>
+		<English>Venezuelan Peoples</English>
+		<French>Venezuelan Peoples</French>
+		<German>Venezuelan Peoples</German>
+		<Italian>Venezuelan Peoples</Italian>
+		<Spanish>Venezuelan Peoples</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENEZUELA_ADJECTIVE</Tag>
+		<English>Venezuelan</English>
+		<French>Venezuelan</French>
+		<German>Venezuelan</German>
+		<Italian>Venezuelan</Italian>
+		<Spanish>Venezuelan</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENEZUELA_SHORT_DESC</Tag>
+		<English>Venezuela</English>
+		<French>Venezuela</French>
+		<German>Venezuela</German>
+		<Italian>Venezuela</Italian>
+		<Spanish>Venezuela</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENEZUELA_PEDIA</Tag>
+		<English>Venezuela appears only when an empire holding its homeland collapses.</English>
+		<French>Venezuela appears only when an empire holding its homeland collapses.</French>
+		<German>Venezuela appears only when an empire holding its homeland collapses.</German>
+		<Italian>Venezuela appears only when an empire holding its homeland collapses.</Italian>
+		<Spanish>Venezuela appears only when an empire holding its homeland collapses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENEZUELA_DEFAULT</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENEZUELA_REPUBLIC</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENEZUELA_COMMUNIST</Tag>
+		<English>People's Republic of %s1</English>
+		<French>People's Republic of %s1</French>
+		<German>People's Republic of %s1</German>
+		<Italian>People's Republic of %s1</Italian>
+		<Spanish>People's Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENEZUELA_FASCIST</Tag>
+		<English>%s2 State</English>
+		<French>%s2 State</French>
+		<German>%s2 State</German>
+		<Italian>%s2 State</Italian>
+		<Spanish>%s2 State</Spanish>
+	</TEXT>
+</Civ4GameText>

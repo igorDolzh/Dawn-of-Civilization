@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Syria -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SYRIA_DESC</Tag>
+		<English>The Syrians</English>
+		<French>The Syrians</French>
+		<German>The Syrians</German>
+		<Italian>The Syrians</Italian>
+		<Spanish>The Syrians</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SYRIA_PEOPLES</Tag>
+		<English>Syrian Peoples</English>
+		<French>Syrian Peoples</French>
+		<German>Syrian Peoples</German>
+		<Italian>Syrian Peoples</Italian>
+		<Spanish>Syrian Peoples</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SYRIA_ADJECTIVE</Tag>
+		<English>Syrian</English>
+		<French>Syrian</French>
+		<German>Syrian</German>
+		<Italian>Syrian</Italian>
+		<Spanish>Syrian</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SYRIA_SHORT_DESC</Tag>
+		<English>Syria</English>
+		<French>Syria</French>
+		<German>Syria</German>
+		<Italian>Syria</Italian>
+		<Spanish>Syria</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SYRIA_PEDIA</Tag>
+		<English>Syria appears only when an empire holding its homeland collapses.</English>
+		<French>Syria appears only when an empire holding its homeland collapses.</French>
+		<German>Syria appears only when an empire holding its homeland collapses.</German>
+		<Italian>Syria appears only when an empire holding its homeland collapses.</Italian>
+		<Spanish>Syria appears only when an empire holding its homeland collapses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SYRIA_DEFAULT</Tag>
+		<English>Emirate of %s1</English>
+		<French>Emirate of %s1</French>
+		<German>Emirate of %s1</German>
+		<Italian>Emirate of %s1</Italian>
+		<Spanish>Emirate of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SYRIA_REPUBLIC</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SYRIA_COMMUNIST</Tag>
+		<English>People's Republic of %s1</English>
+		<French>People's Republic of %s1</French>
+		<German>People's Republic of %s1</German>
+		<Italian>People's Republic of %s1</Italian>
+		<Spanish>People's Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SYRIA_FASCIST</Tag>
+		<English>%s2 State</English>
+		<French>%s2 State</French>
+		<German>%s2 State</German>
+		<Italian>%s2 State</Italian>
+		<Spanish>%s2 State</Spanish>
+	</TEXT>
+</Civ4GameText>

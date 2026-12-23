@@ -113,7 +113,7 @@ def isAlreadyPlaced(iCiv):
 
 @handler("GameStart")
 def initBirths():
-	lCivs = [iCiv for iCiv in lBirthOrder if iCiv not in lDisabledCivs]
+	lCivs = [iCiv for iCiv in lBirthOrder if iCiv not in lDisabledCivs and iCiv not in lCollapseCivs]
 	
 	# a simultaneous start cannot use the whole roster: sixty-eight civilizations do not fit in
 	# thirty-six player slots, and nothing recycles them when nobody dies first

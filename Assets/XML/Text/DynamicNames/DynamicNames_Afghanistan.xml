@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Afghanistan -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AFGHANISTAN_DESC</Tag>
+		<English>The Afghans</English>
+		<French>The Afghans</French>
+		<German>The Afghans</German>
+		<Italian>The Afghans</Italian>
+		<Spanish>The Afghans</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AFGHANISTAN_PEOPLES</Tag>
+		<English>Afghan Peoples</English>
+		<French>Afghan Peoples</French>
+		<German>Afghan Peoples</German>
+		<Italian>Afghan Peoples</Italian>
+		<Spanish>Afghan Peoples</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AFGHANISTAN_ADJECTIVE</Tag>
+		<English>Afghan</English>
+		<French>Afghan</French>
+		<German>Afghan</German>
+		<Italian>Afghan</Italian>
+		<Spanish>Afghan</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AFGHANISTAN_SHORT_DESC</Tag>
+		<English>Afghanistan</English>
+		<French>Afghanistan</French>
+		<German>Afghanistan</German>
+		<Italian>Afghanistan</Italian>
+		<Spanish>Afghanistan</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AFGHANISTAN_PEDIA</Tag>
+		<English>Afghanistan appears only when an empire holding its homeland collapses.</English>
+		<French>Afghanistan appears only when an empire holding its homeland collapses.</French>
+		<German>Afghanistan appears only when an empire holding its homeland collapses.</German>
+		<Italian>Afghanistan appears only when an empire holding its homeland collapses.</Italian>
+		<Spanish>Afghanistan appears only when an empire holding its homeland collapses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AFGHANISTAN_DEFAULT</Tag>
+		<English>Emirate of %s1</English>
+		<French>Emirate of %s1</French>
+		<German>Emirate of %s1</German>
+		<Italian>Emirate of %s1</Italian>
+		<Spanish>Emirate of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AFGHANISTAN_REPUBLIC</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AFGHANISTAN_COMMUNIST</Tag>
+		<English>People's Republic of %s1</English>
+		<French>People's Republic of %s1</French>
+		<German>People's Republic of %s1</German>
+		<Italian>People's Republic of %s1</Italian>
+		<Spanish>People's Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AFGHANISTAN_FASCIST</Tag>
+		<English>%s2 State</English>
+		<French>%s2 State</French>
+		<German>%s2 State</German>
+		<Italian>%s2 State</Italian>
+		<Spanish>%s2 State</Spanish>
+	</TEXT>
+</Civ4GameText>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Finland -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_FINLAND_DESC</Tag>
+		<English>The Finns</English>
+		<French>The Finns</French>
+		<German>The Finns</German>
+		<Italian>The Finns</Italian>
+		<Spanish>The Finns</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_FINLAND_PEOPLES</Tag>
+		<English>Finnish Peoples</English>
+		<French>Finnish Peoples</French>
+		<German>Finnish Peoples</German>
+		<Italian>Finnish Peoples</Italian>
+		<Spanish>Finnish Peoples</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_FINLAND_ADJECTIVE</Tag>
+		<English>Finnish</English>
+		<French>Finnish</French>
+		<German>Finnish</German>
+		<Italian>Finnish</Italian>
+		<Spanish>Finnish</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_FINLAND_SHORT_DESC</Tag>
+		<English>Finland</English>
+		<French>Finland</French>
+		<German>Finland</German>
+		<Italian>Finland</Italian>
+		<Spanish>Finland</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_FINLAND_PEDIA</Tag>
+		<English>Finland appears only when an empire holding its homeland collapses.</English>
+		<French>Finland appears only when an empire holding its homeland collapses.</French>
+		<German>Finland appears only when an empire holding its homeland collapses.</German>
+		<Italian>Finland appears only when an empire holding its homeland collapses.</Italian>
+		<Spanish>Finland appears only when an empire holding its homeland collapses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_FINLAND_DEFAULT</Tag>
+		<English>Grand Duchy of %s1</English>
+		<French>Grand Duchy of %s1</French>
+		<German>Grand Duchy of %s1</German>
+		<Italian>Grand Duchy of %s1</Italian>
+		<Spanish>Grand Duchy of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_FINLAND_REPUBLIC</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_FINLAND_COMMUNIST</Tag>
+		<English>People's Republic of %s1</English>
+		<French>People's Republic of %s1</French>
+		<German>People's Republic of %s1</German>
+		<Italian>People's Republic of %s1</Italian>
+		<Spanish>People's Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_FINLAND_FASCIST</Tag>
+		<English>%s2 State</English>
+		<French>%s2 State</French>
+		<German>%s2 State</German>
+		<Italian>%s2 State</Italian>
+		<Spanish>%s2 State</Spanish>
+	</TEXT>
+</Civ4GameText>

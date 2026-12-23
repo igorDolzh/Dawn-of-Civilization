@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Senegal -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SENEGAL_DESC</Tag>
+		<English>The Senegalese</English>
+		<French>The Senegalese</French>
+		<German>The Senegalese</German>
+		<Italian>The Senegalese</Italian>
+		<Spanish>The Senegalese</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SENEGAL_PEOPLES</Tag>
+		<English>Wolof Peoples</English>
+		<French>Wolof Peoples</French>
+		<German>Wolof Peoples</German>
+		<Italian>Wolof Peoples</Italian>
+		<Spanish>Wolof Peoples</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SENEGAL_ADJECTIVE</Tag>
+		<English>Senegalese</English>
+		<French>Senegalese</French>
+		<German>Senegalese</German>
+		<Italian>Senegalese</Italian>
+		<Spanish>Senegalese</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SENEGAL_SHORT_DESC</Tag>
+		<English>Senegal</English>
+		<French>Senegal</French>
+		<German>Senegal</German>
+		<Italian>Senegal</Italian>
+		<Spanish>Senegal</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SENEGAL_PEDIA</Tag>
+		<English>Senegal appears only when an empire holding its homeland collapses.</English>
+		<French>Senegal appears only when an empire holding its homeland collapses.</French>
+		<German>Senegal appears only when an empire holding its homeland collapses.</German>
+		<Italian>Senegal appears only when an empire holding its homeland collapses.</Italian>
+		<Spanish>Senegal appears only when an empire holding its homeland collapses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SENEGAL_DEFAULT</Tag>
+		<English>Empire of %s1</English>
+		<French>Empire of %s1</French>
+		<German>Empire of %s1</German>
+		<Italian>Empire of %s1</Italian>
+		<Spanish>Empire of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SENEGAL_REPUBLIC</Tag>
+		<English>Republic of %s1</English>
+		<French>Republic of %s1</French>
+		<German>Republic of %s1</German>
+		<Italian>Republic of %s1</Italian>
+		<Spanish>Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SENEGAL_COMMUNIST</Tag>
+		<English>People's Republic of %s1</English>
+		<French>People's Republic of %s1</French>
+		<German>People's Republic of %s1</German>
+		<Italian>People's Republic of %s1</Italian>
+		<Spanish>People's Republic of %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SENEGAL_FASCIST</Tag>
+		<English>%s2 State</English>
+		<French>%s2 State</French>
+		<German>%s2 State</German>
+		<Italian>%s2 State</Italian>
+		<Spanish>%s2 State</Spanish>
+	</TEXT>
+</Civ4GameText>

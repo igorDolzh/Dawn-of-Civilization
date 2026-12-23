@@ -13,7 +13,7 @@ iWorldY = 80
 iNumPlayers = gc.getMAX_PLAYERS()
 
 # civilizations, not players
-iNumCivs = 94
+iNumCivs = 114
 (iAmerica, iArabia, iArgentina, iAssyria, iAustralia, iAztecs, iBabylonia, iBelgium, iBrazil, iBurma,
 iByzantium, iCanada, iCarthage, iCelts, iChina, iColombia, iDravidia, iEgypt, iEngland, iEthiopia,
 iFrance, iGermany, iGreece, iHarappa, iHittites, iHolyRome, iInca, iIndia, iIran, iItaly,
@@ -23,7 +23,9 @@ iPersia, iPoland, iPolynesia, iPortugal, iRome, iRus, iRussia, iSaudis, iSpain, 
 iSwahili, iSweden, iTatars, iThailand, iTibet, iToltecs, iTurks, iVietnam, iZulu, iIndependent,
 iIndependent2, iNative, iMinor, iBarbarian, iAshanti, iGeorgia, iHaiti, iZimbabwe, iMaori, iSouthAfrica,
 iSwitzerland, iHungary, iBulgaria, iPhilippines, iIsrael, iTaiwan, iSingapore, iBangladesh, iIraq, iNigeria,
-iAlgeria, iUkraine, iKazakhstan, iUAE) = tuple(Civ(i) for i in range(iNumCivs))
+iAlgeria, iUkraine, iKazakhstan, iUAE,
+iSerbia, iRomania, iBohemia, iLithuania, iFinland, iIreland, iScotland, iArmenia, iSyria, iAfghanistan,
+iUzbekistan, iSriLanka, iNepal, iSenegal, iSudan, iKenya, iMadagascar, iCuba, iChile, iVenezuela) = tuple(Civ(i) for i in range(iNumCivs))
 
 iPhoenicia = iCarthage
 
@@ -33,7 +35,7 @@ iPhoenicia = iCarthage
 # CvPlot allocates its per-plot civilization arrays as byte[NUM_CIVS], and the shipped DLL was
 # built with NUM_CIVS 69. Passing it a civilization index at or above that writes past the end of
 # the array - CvPlot::setSettlerValue has only an FAssertMsg, which is compiled out of a release
-# build, so there is no bounds check. These twenty sit at indices 74 to 93 and take the game down
+# build, so there is no bounds check. These forty sit at indices 74 to 113 and take the game down
 # with "RuntimeError: unidentifiable C++ exception" as soon as Rise.initMaps runs.
 #
 # Indices 69 to 73 are also at or above the limit, but they are Independent, Independent2, Native,
@@ -46,14 +48,17 @@ iPhoenicia = iCarthage
 # where a civilization index would reach the DLL: births and settler/war maps in Rise.
 #
 # lBirthOrder itself is deliberately left whole. lCivOrder is lBirthOrder plus the five special
-# civilizations and its position is what indexes the fourteen 92-entry tables in Modifiers, so
+# civilizations and its position is what indexes the fourteen 112-entry tables in Modifiers, so
 # shrinking it would silently shift every modifier after the first disabled civilization.
 #
-# To re-enable: rebuild the DLL with NUM_CIVS 89 and empty this list.
+# To re-enable: rebuild the DLL from CvGameCoreDLL, whose NUM_CIVS is now 114, and empty this list.
 lDisabledCivs = [
 	iAshanti, iGeorgia, iHaiti, iZimbabwe, iMaori, iSouthAfrica, iSwitzerland, iHungary,
 	iBulgaria, iPhilippines, iIsrael, iTaiwan, iSingapore, iBangladesh, iIraq, iNigeria,
 	iAlgeria, iUkraine, iKazakhstan, iUAE,
+	# collapse-born, see lCollapseCivs - disabled with the rest until the DLL is rebuilt
+	iSerbia, iRomania, iBohemia, iLithuania, iFinland, iIreland, iScotland, iArmenia, iSyria, iAfghanistan,
+	iUzbekistan, iSriLanka, iNepal, iSenegal, iSudan, iKenya, iMadagascar, iCuba, iChile, iVenezuela,
 ]
 
 
@@ -66,7 +71,17 @@ lBirthOrder = [
 	iMughals, iZimbabwe, iThailand, iSweden, iTatars, iRussia, iOttomans, iMaori, iSwitzerland, iCongo,
 	iIran, iNetherlands, iManchuria, iAshanti, iGermany, iSaudis, iAmerica, iHaiti, iArgentina, iMexico,
 	iColombia, iZulu, iBrazil, iBelgium, iAustralia, iSouthAfrica, iCanada, iPhilippines, iIraq, iIsrael,
-	iTaiwan, iNigeria, iAlgeria, iSingapore, iBangladesh, iUAE, iUkraine, iKazakhstan
+	iTaiwan, iNigeria, iAlgeria, iSingapore, iBangladesh, iUAE, iUkraine, iKazakhstan,
+	iSerbia, iRomania, iBohemia, iLithuania, iFinland, iIreland, iScotland, iArmenia, iSyria, iAfghanistan,
+	iUzbekistan, iSriLanka, iNepal, iSenegal, iSudan, iKenya, iMadagascar, iCuba, iChile, iVenezuela,
+]
+
+# Civilizations with no birth of their own. They enter the world only when an empire holding a city in
+# their core collapses completely (Secession.getAppearanceClaim), so Rise never schedules them and
+# Slots never makes room for them.
+lCollapseCivs = [
+	iSerbia, iRomania, iBohemia, iLithuania, iFinland, iIreland, iScotland, iArmenia, iSyria, iAfghanistan,
+	iUzbekistan, iSriLanka, iNepal, iSenegal, iSudan, iKenya, iMadagascar, iCuba, iChile, iVenezuela,
 ]
 
 lCivOrder = lBirthOrder + [
@@ -82,12 +97,12 @@ iNumCivGroups = 6
 (iCivGroupEurope, iCivGroupEastAsia, iCivGroupSouthAsia, iCivGroupMiddleEast, iCivGroupAfrica, iCivGroupAmerica) = range(iNumCivGroups)
 
 dCivGroups = {
-iCivGroupEurope : [iGreece, iRome, iCelts, iByzantium, iFrance, iNorse, iSpain, iEngland, iHolyRome, iRus, iItaly, iPoland, iPortugal, iSweden, iRussia, iTatars, iNetherlands, iGermany, iBelgium, iSwitzerland, iHungary, iBulgaria, iUkraine],
+iCivGroupEurope : [iGreece, iRome, iCelts, iByzantium, iFrance, iNorse, iSpain, iEngland, iHolyRome, iRus, iItaly, iPoland, iPortugal, iSweden, iRussia, iTatars, iNetherlands, iGermany, iBelgium, iSwitzerland, iHungary, iBulgaria, iUkraine, iSerbia, iRomania, iBohemia, iLithuania, iFinland, iIreland, iScotland],
 iCivGroupEastAsia : [iChina, iJapan, iKorea, iTibet, iVietnam, iMongols, iRussia, iTurks, iManchuria, iTaiwan, iKazakhstan],
-iCivGroupSouthAsia : [iIndia, iHarappa, iPolynesia, iDravidia, iKushans, iKhmer, iMalays, iJava, iBurma, iVietnam, iMughals, iThailand, iAustralia, iMaori, iPhilippines, iSingapore, iBangladesh],
-iCivGroupMiddleEast : [iEgypt, iBabylonia, iAssyria, iHittites, iPersia, iKushans, iByzantium, iArabia, iMoors, iSwahili, iMisr, iOttomans, iCarthage, iTurks, iTatars, iIran, iSaudis, iGeorgia, iIsrael, iIraq, iUAE],
-iCivGroupAfrica : [iEgypt, iNubia, iCarthage, iEthiopia, iMali, iMoors, iMisr, iSwahili, iCongo, iAshanti, iZimbabwe, iZulu, iSouthAfrica, iNigeria, iAlgeria],
-iCivGroupAmerica : [iMaya, iToltecs, iInca, iAztecs, iAmerica, iArgentina, iMexico, iColombia, iBrazil, iCanada, iHaiti, iNativeAmericans],
+iCivGroupSouthAsia : [iIndia, iHarappa, iPolynesia, iDravidia, iKushans, iKhmer, iMalays, iJava, iBurma, iVietnam, iMughals, iThailand, iAustralia, iMaori, iPhilippines, iSingapore, iBangladesh, iAfghanistan, iSriLanka, iNepal],
+iCivGroupMiddleEast : [iEgypt, iBabylonia, iAssyria, iHittites, iPersia, iKushans, iByzantium, iArabia, iMoors, iSwahili, iMisr, iOttomans, iCarthage, iTurks, iTatars, iIran, iSaudis, iGeorgia, iIsrael, iIraq, iUAE, iArmenia, iSyria, iAfghanistan, iUzbekistan, iSudan],
+iCivGroupAfrica : [iEgypt, iNubia, iCarthage, iEthiopia, iMali, iMoors, iMisr, iSwahili, iCongo, iAshanti, iZimbabwe, iZulu, iSouthAfrica, iNigeria, iAlgeria, iSenegal, iSudan, iKenya, iMadagascar],
+iCivGroupAmerica : [iMaya, iToltecs, iInca, iAztecs, iAmerica, iArgentina, iMexico, iColombia, iBrazil, iCanada, iHaiti, iNativeAmericans, iCuba, iChile, iVenezuela],
 }
 
 # used in: Stability
@@ -96,8 +111,8 @@ iNumTechGroups = 4
 (iTechGroupWestern, iTechGroupMiddleEast, iTechGroupFarEast, iTechGroupNativeAmerica) = range(iNumTechGroups)
 
 dTechGroups = {
-iTechGroupWestern : [iRome, iGreece, iCelts, iByzantium, iFrance, iNorse, iSpain, iEngland, iHolyRome, iRus, iPoland, iPortugal, iItaly, iSweden, iRussia, iNetherlands, iGermany, iAmerica, iArgentina, iMexico, iColombia, iBrazil, iBelgium, iAustralia, iCanada, iGeorgia, iHaiti, iSouthAfrica],
-iTechGroupMiddleEast : [iEgypt, iBabylonia, iHarappa, iAssyria, iNubia, iHittites, iIndia, iCarthage, iPersia, iEthiopia, iKushans, iMali, iArabia, iMoors, iSwahili, iMisr, iOttomans, iTatars, iMughals, iDravidia, iCongo, iTurks, iIran, iSaudis, iAshanti, iZimbabwe, iZulu],
+iTechGroupWestern : [iRome, iGreece, iCelts, iByzantium, iFrance, iNorse, iSpain, iEngland, iHolyRome, iRus, iPoland, iPortugal, iItaly, iSweden, iRussia, iNetherlands, iGermany, iAmerica, iArgentina, iMexico, iColombia, iBrazil, iBelgium, iAustralia, iCanada, iGeorgia, iHaiti, iSouthAfrica, iSerbia, iRomania, iBohemia, iLithuania, iFinland, iIreland, iScotland, iArmenia, iCuba, iChile, iVenezuela],
+iTechGroupMiddleEast : [iEgypt, iBabylonia, iHarappa, iAssyria, iNubia, iHittites, iIndia, iCarthage, iPersia, iEthiopia, iKushans, iMali, iArabia, iMoors, iSwahili, iMisr, iOttomans, iTatars, iMughals, iDravidia, iCongo, iTurks, iIran, iSaudis, iAshanti, iZimbabwe, iZulu, iSyria, iAfghanistan, iUzbekistan, iSriLanka, iNepal, iSenegal, iSudan, iKenya, iMadagascar],
 iTechGroupFarEast : [iChina, iKorea, iKhmer, iMalays, iJapan, iJava, iTibet, iBurma, iVietnam, iMongols, iThailand, iManchuria],
 iTechGroupNativeAmerica : [iPolynesia, iMaya, iToltecs, iInca, iAztecs, iNativeAmericans, iMaori],
 }
@@ -1326,7 +1341,7 @@ iVictorySecularism = 11
 
 
 #leaders
-iNumLeaders = 176
+iNumLeaders = 196
 (iLeaderBarbarian, iNativeLeader, iIndependentLeader, iDjoser, iHatshepsut, iRamesses, iPtolemy, iSargon, iHammurabi, iWentAntu, 
 iAshurbanipal, iWu, iTaizong, iHongwu, iMao, iMursili, iPericles, iAlexanderTheGreat, iGeorge, iAsoka, 
 iChandragupta, iShivaji, iGandhi, iHiram, iHannibal, iTaharqa, iAmanirena, iAhoeitu, iCyrus, iDarius, 
@@ -1344,7 +1359,9 @@ iKhomeini, iWillemVanOranje, iWilliam, iKangxi, iFrederick, iBismarck, iHitler, 
 iRoosevelt, iSanMartin, iPeron, iJuarez, iSantaAnna, iCardenas, iBolivar, iPedro, iVargas, iLeopold, 
 iCurtin, iMacDonald, iTrudeau, iSittingBull, iOseiTutu, iTamar, iToussaint, iMutota, iShaka, iGreatSun, iTeRauparaha, iKruger,
 iSimeon, iStephen, iTell, iRizal, iBenGurion, iChiang, iLee, iMujib,
-iSaddam, iAzikiwe, iAbdelkader, iHrushevsky, iAbylai, iZayed) = range(iNumLeaders)
+iSaddam, iAzikiwe, iAbdelkader, iHrushevsky, iAbylai, iZayed,
+iDusan, iMihai, iKarel, iVytautas, iMannerheim, iONeill, iBruce, iTigranes, iNurAdDin, iDurrani,
+iTimur, iParakramabahu, iPrithvi, iSenghor, iMahdi, iKenyatta, iRanavalona, iMarti, iOHiggins, iPaez) = range(iNumLeaders)
 
 dResurrectionLeaders = CivDict({
 	iChina : iHongwu,

@@ -116,7 +116,8 @@ def isOutdated(iCiv):
 	return False
 	
 def getBirthsForTurn(iTurn):
-	births = [iCiv for iCiv, iYear in dBirth.items() if year(iYear) == iTurn]
+	# collapse-born civilizations carry the default birth date but are never born on it
+	births = [iCiv for iCiv, iYear in dBirth.items() if year(iYear) == iTurn and iCiv not in lCollapseCivs]
 	return civs.of(*births).sort(getImpact, reverse=True)
 
 def getNextBirths():

@@ -91,6 +91,26 @@ iAlgeria :	(62, 47), # Algiers
 iUkraine :	(81, 62), # Kyiv
 iKazakhstan :	(103, 60), # Almaty
 iUAE :		(94, 40), # Julfar
+iSerbia :	(74, 56), # Beograd
+iRomania :	(76, 57), # Targoviste
+iBohemia :	(70, 61), # Praha
+iLithuania :	(78, 65), # Vilnius
+iFinland :	(77, 71), # Helsinki
+iIreland :	(54, 65), # Dublin
+iScotland :	(57, 69), # Edinburgh
+iArmenia :	(89, 53), # Yerevan
+iSyria :	(85, 47), # Dimashq
+iAfghanistan :	(99, 51), # Kabul
+iUzbekistan :	(99, 55), # Samarqand
+iSriLanka :	(108, 31), # Anuradhapura
+iNepal :	(110, 46), # Kathmandu
+iSenegal :	(54, 36), # Dakar
+iSudan :	(79, 36), # Khartoum
+iKenya :	(83, 26), # Mombasa
+iMadagascar :	(89, 18), # Antananarivo
+iCuba :	(26, 45), # La Habana
+iChile :	(33, 13), # Santiago
+iVenezuela :	(34, 37), # Caracas
 })
 
 dPeriodCapitals = {
@@ -193,6 +213,26 @@ iAlgeria :	((58, 44),	(66, 49)),
 iUkraine :	((77, 59),	(84, 65)),
 iKazakhstan :	((97, 56),	(107, 64)),
 iUAE :		((92, 39),	(96, 43)),
+iSerbia :	((72, 54),	(76, 58)),
+iRomania :	((74, 56),	(80, 61)),
+iBohemia :	((68, 59),	(72, 63)),
+iLithuania :	((76, 63),	(80, 67)),
+iFinland :	((75, 69),	(80, 76)),
+iIreland :	((51, 62),	(55, 68)),
+iScotland :	((54, 67),	(59, 72)),
+iArmenia :	((87, 51),	(91, 55)),
+iSyria :	((83, 45),	(87, 50)),
+iAfghanistan :	((96, 47),	(102, 53)),
+iUzbekistan :	((96, 52),	(102, 57)),
+iSriLanka :	((106, 28),	(110, 33)),
+iNepal :	((107, 45),	(112, 47)),
+iSenegal :	((52, 33),	(57, 39)),
+iSudan :	((77, 33),	(83, 38)),
+iKenya :	((80, 24),	(85, 29)),
+iMadagascar :	((86, 14),	(92, 22)),
+iCuba :	((23, 43),	(31, 46)),
+iChile :	((31, 8),	(34, 19)),
+iVenezuela :	((31, 34),	(37, 39)),
 })
 
 dExtendedBirthArea = CivDict({
@@ -362,6 +402,26 @@ iAlgeria :	((59, 45),	(65, 48)),
 iUkraine :	((78, 60),	(83, 64)),
 iKazakhstan :	((98, 57),	(106, 63)),
 iUAE :		((93, 40),	(95, 42)),
+iSerbia :	((73, 55),	(75, 57)),
+iRomania :	((75, 57),	(79, 60)),
+iBohemia :	((69, 60),	(71, 62)),
+iLithuania :	((77, 64),	(79, 66)),
+iFinland :	((76, 70),	(79, 74)),
+iIreland :	((52, 63),	(54, 67)),
+iScotland :	((55, 68),	(58, 71)),
+iArmenia :	((88, 52),	(90, 54)),
+iSyria :	((84, 46),	(86, 49)),
+iAfghanistan :	((97, 48),	(101, 52)),
+iUzbekistan :	((97, 53),	(101, 56)),
+iSriLanka :	((107, 29),	(109, 32)),
+iNepal :	((108, 46),	(112, 47)),
+iSenegal :	((53, 34),	(56, 38)),
+iSudan :	((78, 34),	(82, 37)),
+iKenya :	((81, 25),	(84, 28)),
+iMadagascar :	((87, 15),	(91, 21)),
+iCuba :	((24, 44),	(30, 46)),
+iChile :	((32, 9),	(33, 18)),
+iVenezuela :	((32, 35),	(36, 38)),
 })
 
 dCoreAreaExceptions = CivDict({
@@ -487,6 +547,26 @@ iAlgeria :	((58, 44),	(66, 49)),
 iUkraine :	((77, 59),	(84, 65)),
 iKazakhstan :	((97, 56),	(107, 64)),
 iUAE :	((92, 39),	(96, 43)),
+iSerbia :	((72, 54),	(76, 58)),
+iRomania :	((74, 56),	(80, 61)),
+iBohemia :	((68, 59),	(72, 63)),
+iLithuania :	((76, 63),	(80, 67)),
+iFinland :	((75, 69),	(80, 76)),
+iIreland :	((51, 62),	(55, 68)),
+iScotland :	((54, 67),	(59, 72)),
+iArmenia :	((87, 51),	(91, 55)),
+iSyria :	((83, 45),	(87, 50)),
+iAfghanistan :	((96, 47),	(102, 53)),
+iUzbekistan :	((96, 52),	(102, 57)),
+iSriLanka :	((106, 28),	(110, 33)),
+iNepal :	((107, 45),	(112, 47)),
+iSenegal :	((52, 33),	(57, 39)),
+iSudan :	((77, 33),	(83, 38)),
+iKenya :	((80, 24),	(85, 29)),
+iMadagascar :	((86, 14),	(92, 22)),
+iCuba :	((23, 43),	(31, 46)),
+iChile :	((31, 8),	(34, 19)),
+iVenezuela :	((31, 34),	(37, 39)),
 })
 
 dRespawnAreaExceptions = CivDict({

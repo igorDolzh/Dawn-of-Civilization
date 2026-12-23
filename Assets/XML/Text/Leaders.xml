@@ -1733,4 +1733,324 @@
 		<Italian>Zayed bin Sultan</Italian>
 		<Spanish>Zayed bin Sultan</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_DUSAN</Tag>
+		<English>Stefan Dusan</English>
+		<French>Stefan Dusan</French>
+		<German>Stefan Dusan</German>
+		<Italian>Stefan Dusan</Italian>
+		<Spanish>Stefan Dusan</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_DUSAN_PEDIA</Tag>
+		<English>Stefan Dusan</English>
+		<French>Stefan Dusan</French>
+		<German>Stefan Dusan</German>
+		<Italian>Stefan Dusan</Italian>
+		<Spanish>Stefan Dusan</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_MIHAI</Tag>
+		<English>Michael the Brave</English>
+		<French>Michael the Brave</French>
+		<German>Michael the Brave</German>
+		<Italian>Michael the Brave</Italian>
+		<Spanish>Michael the Brave</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_MIHAI_PEDIA</Tag>
+		<English>Michael the Brave</English>
+		<French>Michael the Brave</French>
+		<German>Michael the Brave</German>
+		<Italian>Michael the Brave</Italian>
+		<Spanish>Michael the Brave</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_KAREL</Tag>
+		<English>Charles IV</English>
+		<French>Charles IV</French>
+		<German>Charles IV</German>
+		<Italian>Charles IV</Italian>
+		<Spanish>Charles IV</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_KAREL_PEDIA</Tag>
+		<English>Charles IV</English>
+		<French>Charles IV</French>
+		<German>Charles IV</German>
+		<Italian>Charles IV</Italian>
+		<Spanish>Charles IV</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_VYTAUTAS</Tag>
+		<English>Vytautas the Great</English>
+		<French>Vytautas the Great</French>
+		<German>Vytautas the Great</German>
+		<Italian>Vytautas the Great</Italian>
+		<Spanish>Vytautas the Great</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_VYTAUTAS_PEDIA</Tag>
+		<English>Vytautas the Great</English>
+		<French>Vytautas the Great</French>
+		<German>Vytautas the Great</German>
+		<Italian>Vytautas the Great</Italian>
+		<Spanish>Vytautas the Great</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_MANNERHEIM</Tag>
+		<English>Carl Gustaf Mannerheim</English>
+		<French>Carl Gustaf Mannerheim</French>
+		<German>Carl Gustaf Mannerheim</German>
+		<Italian>Carl Gustaf Mannerheim</Italian>
+		<Spanish>Carl Gustaf Mannerheim</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_MANNERHEIM_PEDIA</Tag>
+		<English>Carl Gustaf Mannerheim</English>
+		<French>Carl Gustaf Mannerheim</French>
+		<German>Carl Gustaf Mannerheim</German>
+		<Italian>Carl Gustaf Mannerheim</Italian>
+		<Spanish>Carl Gustaf Mannerheim</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ONEILL</Tag>
+		<English>Hugh O'Neill</English>
+		<French>Hugh O'Neill</French>
+		<German>Hugh O'Neill</German>
+		<Italian>Hugh O'Neill</Italian>
+		<Spanish>Hugh O'Neill</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ONEILL_PEDIA</Tag>
+		<English>Hugh O'Neill</English>
+		<French>Hugh O'Neill</French>
+		<German>Hugh O'Neill</German>
+		<Italian>Hugh O'Neill</Italian>
+		<Spanish>Hugh O'Neill</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_BRUCE</Tag>
+		<English>Robert the Bruce</English>
+		<French>Robert the Bruce</French>
+		<German>Robert the Bruce</German>
+		<Italian>Robert the Bruce</Italian>
+		<Spanish>Robert the Bruce</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_BRUCE_PEDIA</Tag>
+		<English>Robert the Bruce</English>
+		<French>Robert the Bruce</French>
+		<German>Robert the Bruce</German>
+		<Italian>Robert the Bruce</Italian>
+		<Spanish>Robert the Bruce</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TIGRANES</Tag>
+		<English>Tigranes the Great</English>
+		<French>Tigranes the Great</French>
+		<German>Tigranes the Great</German>
+		<Italian>Tigranes the Great</Italian>
+		<Spanish>Tigranes the Great</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TIGRANES_PEDIA</Tag>
+		<English>Tigranes the Great</English>
+		<French>Tigranes the Great</French>
+		<German>Tigranes the Great</German>
+		<Italian>Tigranes the Great</Italian>
+		<Spanish>Tigranes the Great</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_NUR_AD_DIN</Tag>
+		<English>Nur ad-Din</English>
+		<French>Nur ad-Din</French>
+		<German>Nur ad-Din</German>
+		<Italian>Nur ad-Din</Italian>
+		<Spanish>Nur ad-Din</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_NUR_AD_DIN_PEDIA</Tag>
+		<English>Nur ad-Din</English>
+		<French>Nur ad-Din</French>
+		<German>Nur ad-Din</German>
+		<Italian>Nur ad-Din</Italian>
+		<Spanish>Nur ad-Din</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_DURRANI</Tag>
+		<English>Ahmad Shah Durrani</English>
+		<French>Ahmad Shah Durrani</French>
+		<German>Ahmad Shah Durrani</German>
+		<Italian>Ahmad Shah Durrani</Italian>
+		<Spanish>Ahmad Shah Durrani</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_DURRANI_PEDIA</Tag>
+		<English>Ahmad Shah Durrani</English>
+		<French>Ahmad Shah Durrani</French>
+		<German>Ahmad Shah Durrani</German>
+		<Italian>Ahmad Shah Durrani</Italian>
+		<Spanish>Ahmad Shah Durrani</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TIMUR</Tag>
+		<English>Timur</English>
+		<French>Timur</French>
+		<German>Timur</German>
+		<Italian>Timur</Italian>
+		<Spanish>Timur</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TIMUR_PEDIA</Tag>
+		<English>Timur</English>
+		<French>Timur</French>
+		<German>Timur</German>
+		<Italian>Timur</Italian>
+		<Spanish>Timur</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_PARAKRAMABAHU</Tag>
+		<English>Parakramabahu the Great</English>
+		<French>Parakramabahu the Great</French>
+		<German>Parakramabahu the Great</German>
+		<Italian>Parakramabahu the Great</Italian>
+		<Spanish>Parakramabahu the Great</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_PARAKRAMABAHU_PEDIA</Tag>
+		<English>Parakramabahu the Great</English>
+		<French>Parakramabahu the Great</French>
+		<German>Parakramabahu the Great</German>
+		<Italian>Parakramabahu the Great</Italian>
+		<Spanish>Parakramabahu the Great</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_PRITHVI</Tag>
+		<English>Prithvi Narayan Shah</English>
+		<French>Prithvi Narayan Shah</French>
+		<German>Prithvi Narayan Shah</German>
+		<Italian>Prithvi Narayan Shah</Italian>
+		<Spanish>Prithvi Narayan Shah</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_PRITHVI_PEDIA</Tag>
+		<English>Prithvi Narayan Shah</English>
+		<French>Prithvi Narayan Shah</French>
+		<German>Prithvi Narayan Shah</German>
+		<Italian>Prithvi Narayan Shah</Italian>
+		<Spanish>Prithvi Narayan Shah</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_SENGHOR</Tag>
+		<English>Leopold Senghor</English>
+		<French>Leopold Senghor</French>
+		<German>Leopold Senghor</German>
+		<Italian>Leopold Senghor</Italian>
+		<Spanish>Leopold Senghor</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_SENGHOR_PEDIA</Tag>
+		<English>Leopold Senghor</English>
+		<French>Leopold Senghor</French>
+		<German>Leopold Senghor</German>
+		<Italian>Leopold Senghor</Italian>
+		<Spanish>Leopold Senghor</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_MAHDI</Tag>
+		<English>Muhammad Ahmad</English>
+		<French>Muhammad Ahmad</French>
+		<German>Muhammad Ahmad</German>
+		<Italian>Muhammad Ahmad</Italian>
+		<Spanish>Muhammad Ahmad</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_MAHDI_PEDIA</Tag>
+		<English>Muhammad Ahmad</English>
+		<French>Muhammad Ahmad</French>
+		<German>Muhammad Ahmad</German>
+		<Italian>Muhammad Ahmad</Italian>
+		<Spanish>Muhammad Ahmad</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_KENYATTA</Tag>
+		<English>Jomo Kenyatta</English>
+		<French>Jomo Kenyatta</French>
+		<German>Jomo Kenyatta</German>
+		<Italian>Jomo Kenyatta</Italian>
+		<Spanish>Jomo Kenyatta</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_KENYATTA_PEDIA</Tag>
+		<English>Jomo Kenyatta</English>
+		<French>Jomo Kenyatta</French>
+		<German>Jomo Kenyatta</German>
+		<Italian>Jomo Kenyatta</Italian>
+		<Spanish>Jomo Kenyatta</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_RANAVALONA</Tag>
+		<English>Ranavalona I</English>
+		<French>Ranavalona I</French>
+		<German>Ranavalona I</German>
+		<Italian>Ranavalona I</Italian>
+		<Spanish>Ranavalona I</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_RANAVALONA_PEDIA</Tag>
+		<English>Ranavalona I</English>
+		<French>Ranavalona I</French>
+		<German>Ranavalona I</German>
+		<Italian>Ranavalona I</Italian>
+		<Spanish>Ranavalona I</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_MARTI</Tag>
+		<English>Jose Marti</English>
+		<French>Jose Marti</French>
+		<German>Jose Marti</German>
+		<Italian>Jose Marti</Italian>
+		<Spanish>Jose Marti</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_MARTI_PEDIA</Tag>
+		<English>Jose Marti</English>
+		<French>Jose Marti</French>
+		<German>Jose Marti</German>
+		<Italian>Jose Marti</Italian>
+		<Spanish>Jose Marti</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_OHIGGINS</Tag>
+		<English>Bernardo O'Higgins</English>
+		<French>Bernardo O'Higgins</French>
+		<German>Bernardo O'Higgins</German>
+		<Italian>Bernardo O'Higgins</Italian>
+		<Spanish>Bernardo O'Higgins</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_OHIGGINS_PEDIA</Tag>
+		<English>Bernardo O'Higgins</English>
+		<French>Bernardo O'Higgins</French>
+		<German>Bernardo O'Higgins</German>
+		<Italian>Bernardo O'Higgins</Italian>
+		<Spanish>Bernardo O'Higgins</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_PAEZ</Tag>
+		<English>Jose Antonio Paez</English>
+		<French>Jose Antonio Paez</French>
+		<German>Jose Antonio Paez</German>
+		<Italian>Jose Antonio Paez</Italian>
+		<Spanish>Jose Antonio Paez</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_PAEZ_PEDIA</Tag>
+		<English>Jose Antonio Paez</English>
+		<French>Jose Antonio Paez</French>
+		<German>Jose Antonio Paez</German>
+		<Italian>Jose Antonio Paez</Italian>
+		<Spanish>Jose Antonio Paez</Spanish>
+	</TEXT>
 </Civ4GameText>
