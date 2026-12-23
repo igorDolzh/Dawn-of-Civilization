@@ -8259,15 +8259,6 @@ void CvGameTextMgr::setTechTradeHelp(CvWStringBuffer &szBuffer, TechTypes eTech,
 
 	FAssert(GC.getGameINLINE().getActivePlayer() != NO_PLAYER || !bPlayerContext);
 
-	// not before its time
-	int iEarliestYear = GC.getTechInfo(eTech).getEarliestYear();
-	if (iEarliestYear > GC.getGameINLINE().getGameTurnYear())
-	{
-		szBuffer.append(NEWLINE);
-		szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_WARNING_TEXT"), gDLL->getText(iEarliestYear < 0 ? "TXT_KEY_TECH_EARLIEST_YEAR_BC" : "TXT_KEY_TECH_EARLIEST_YEAR_AD", iEarliestYear < 0 ? -iEarliestYear : iEarliestYear).GetCString());
-		szBuffer.append(szTempBuffer);
-	}
-
 	if (bTreeInfo && (NO_TECH != eFromTech))
 	{
 		buildTechTreeString(szBuffer, eTech, bPlayerContext, eFromTech);

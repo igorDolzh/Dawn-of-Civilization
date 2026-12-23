@@ -8061,13 +8061,6 @@ bool CvPlayer::canResearch(TechTypes eTech, bool bTrade, TechTypes eGivenTech) c
 		return false;
 	}
 
-	// not before its time. Every way of acquiring a tech short of a script granting it outright -
-	// research, trade, great people, free techs, espionage - asks this first
-	if (GC.getGameINLINE().getGameTurnYear() < GC.getTechInfo(eTech).getEarliestYear())
-	{
-		return false;
-	}
-
 	bFoundPossible = false;
 	bFoundValid = false;
 
