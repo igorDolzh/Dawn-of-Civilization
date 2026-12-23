@@ -135,8 +135,9 @@ jobs:
           TARGET: Release
         run: |
           set MACROS=TOOLKIT="%TOOLKIT_ROOT%" PSDK="%PSDK_ROOT%"
+          rem no fastdep: it only records header dependencies for incremental builds, every build
+          rem here is clean, and it needs the Visual C++ 2010 runtime, which runners do not carry
           nmake %MACROS% source_list || exit /b 1
-          nmake %MACROS% fastdep || exit /b 1
           nmake %MACROS% precompile || exit /b 1
           bin\jom %MACROS% build || exit /b 1
 
