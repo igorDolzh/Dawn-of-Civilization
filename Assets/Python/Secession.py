@@ -25,7 +25,8 @@ def secedeCities(iPlayer, secedingCities, bRazeMinorCities = False):
 		clearPlague(iPlayer)
 	
 	# if smaller cities are supposed to be destroyed, do that first
-	destroyedCities, cededCities = secedingCities.split(lambda city: bRazeMinorCities and canBeRazed(city))
+	# but not one that would bring another civilization into the world
+	destroyedCities, cededCities = secedingCities.split(lambda city: bRazeMinorCities and canBeRazed(city) and not (bComplete and getAppearanceClaim(city) is not None))
 	
 	for city in destroyedCities:
 		cityPlot = plot(city)
@@ -40,7 +41,7 @@ def secedeCities(iPlayer, secedingCities, bRazeMinorCities = False):
 	# determine who has the best claim on each city
 	dClaimedCities = appenddict()
 	for city in cededCities:
-		iClaim = getCityClaim(city)
+		iClaim = getCityClaim(city, bComplete)
 		dClaimedCities[iClaim].append(city)
 		
 	lMinorCities = dClaimedCities.pop(-1, [])
@@ -52,10 +53,14 @@ def secedeCities(iPlayer, secedingCities, bRazeMinorCities = False):
 				iClaimantPlayer = slot(iClaimant)
 				secedeCity(city, iClaimantPlayer, not bComplete, iArmyPercent)
 		
-		# if sufficient for resurrection, resurrect civs
-		elif isResurrectionPossible() and canResurrectFromCities(iClaimant, claimedCities):
+		# if sufficient for resurrection, resurrect civs - in a complete collapse, a single city in their core is enough
+		elif isResurrectionPossible() and (canResurrectFromCities(iClaimant, claimedCities) or bComplete and canAppearFromCities(iClaimant, claimedCities, iPlayer)):
 			additionalCities = getAdditionalResurrectionCities(iClaimant, secedingCities)
 			resurrectionFromCollapse(iClaimant, claimedCities + additionalCities)
+
+			# a civilization that has now appeared ahead of its date must not be born again on it
+			if player(iClaimant).isAlive():
+				cancelPendingBirth(iClaimant)
 		
 		# else cities go to minors
 		else:
@@ -104,15 +109,21 @@ def canBeRazed(city):
 	
 	return False
 
-def getCityClaim(city):
+def getCityClaim(city, bCollapse=False):
 	iOwner = city.getOwner()
 	possibleClaims = players.major().existing().without(iOwner).past_birth().before_fall()
-	
+
 	# claim based on core territory
 	coreClaims = possibleClaims.where(lambda p: city.isPlayerCore(p))
 	if coreClaims:
 		return civ(coreClaims.maximum(lambda p: plot(city).getPlayerSettlerValue(p)))
-	
+
+	# in a complete collapse, core territory of a civilization that is not alive brings it into the world
+	if bCollapse:
+		iAppearance = getAppearanceClaim(city)
+		if iAppearance is not None:
+			return iAppearance
+
 	# claim based on original owner, unless lost a long time ago
 	iOriginalOwner = possibleClaims.ai().where(city.isOriginalOwner).first()
 	if iOriginalOwner is not None:
@@ -143,6 +154,49 @@ def getCityClaim(city):
 		return iIndependent
 	
 	return -1
+
+def canAppear(iCiv, iCollapsing):
+	"""Whether a collapse may bring iCiv into the world on the spot, dead or not yet born.
+
+	Unlike canRespawn there is no waiting: not the twenty turns since death, not the resurrection
+	windows, not the birth date. The only rules kept are the ones about who else is alive, minus the
+	empire that is collapsing, since it is about to be gone.
+	"""
+	# indexes past the DLL's civilization arrays, see lDisabledCivs in Consts
+	if iCiv in lDisabledCivs:
+		return False
+
+	if player(iCiv).isAlive():
+		return False
+
+	if not infos.civ(iCiv).isAIPlayable():
+		return False
+
+	# the human waiting in autoplay for their own birth has to get that birth, not this
+	if iCiv == civ():
+		return False
+
+	if isSuccessionBlocked(iCiv, ignored=[civ(iCollapsing)]):
+		return False
+
+	return True
+
+def getAppearanceClaim(city):
+	iOwner = city.getOwner()
+	appearances = civs.major().without(iOwner).where(lambda c: canAppear(c, iOwner)).where(lambda c: city.isCore(c))
+	if not appearances:
+		return None
+
+	# a civilization still in its own time before one long gone, then whoever wanted the land most
+	return appearances.maximum(lambda c: (year() < year(dFall[c]), plot(city).getSettlerValue(c)))
+
+def canAppearFromCities(iCiv, claimedCities, iCollapsing):
+	return canAppear(iCiv, iCollapsing) and any(city.isCore(iCiv) for city in claimedCities)
+
+def cancelPendingBirth(iCiv):
+	for birth in data.births:
+		if birth.iCiv == iCiv and not birth.born:
+			birth.canceled = True
 
 def hasWarClaim(iPlayer, city):
 	pPlayer = player(iPlayer)

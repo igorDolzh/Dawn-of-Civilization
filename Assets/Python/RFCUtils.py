@@ -731,9 +731,10 @@ def createMissionaries(iPlayer, iNumUnits, iReligion=None):
 	
 	return makeUnits(iPlayer, missionary(iReligion), plots.capital(iPlayer), iNumUnits)
 	
-def exclusive(iCiv, *civs):
-	return iCiv in civs and any(player(iOtherCiv).isExisting() for iOtherCiv in civs if iCiv != iOtherCiv)
-	
+def exclusive(iCiv, *civs, **kwargs):
+	ignored = kwargs.get('ignored', [])
+	return iCiv in civs and any(player(iOtherCiv).isExisting() for iOtherCiv in civs if iCiv != iOtherCiv and iOtherCiv not in ignored)
+
 # used: CvScreensInterface, Stability
 # TODO: should move to stability
 def canRespawn(iCiv):
@@ -752,41 +753,54 @@ def canRespawn(iCiv):
 	# check if the civ can be reborn at this date
 	if none(year().between(iStart, iEnd) for iStart, iEnd in dResurrections[iCiv]):
 		return False
-				
+
+	if isSuccessionBlocked(iCiv):
+		return False
+
+	return True
+
+# used: RFCUtils, Secession
+def isSuccessionBlocked(iCiv, ignored=[]):
+	"""Whether a living civilization that iCiv replaces, or is replaced by, keeps it out of the world.
+
+	Separate from canRespawn because these rules are about who else exists rather than about when,
+	and a collapse that brings a civilization back at once still has to respect them. ignored lists
+	civilizations not to count as alive, for the empire that is collapsing at that very moment.
+	"""
 	# Thailand cannot respawn when Khmer is alive and vice versa
-	if exclusive(iCiv, iKhmer, iThailand):
-		return False
-	
+	if exclusive(iCiv, iKhmer, iThailand, ignored=ignored):
+		return True
+
 	# Rome cannot respawn when Italy is alive and vice versa
-	if exclusive(iCiv, iRome, iItaly):
-		return False
-	
+	if exclusive(iCiv, iRome, iItaly, ignored=ignored):
+		return True
+
 	# Greece cannot respawn when Byzantium is alive and vice versa
-	if exclusive(iCiv, iGreece, iByzantium):
-		return False
-		
+	if exclusive(iCiv, iGreece, iByzantium, ignored=ignored):
+		return True
+
 	# Misr cannot respawn when Egypt is alive and cive versa
-	if exclusive(iCiv, iMisr, iEgypt):
-		return False
-	
+	if exclusive(iCiv, iMisr, iEgypt, ignored=ignored):
+		return True
+
 	# Iran cannot respawn if Persia is alive and vice versa
-	if exclusive(iCiv, iPersia, iIran):
-		return False
-	
+	if exclusive(iCiv, iPersia, iIran, ignored=ignored):
+		return True
+
 	# Mexico cannot respawn if Aztecs are alive and vice versa
-	if exclusive(iCiv, iAztecs, iMexico):
-		return False
-	
+	if exclusive(iCiv, iAztecs, iMexico, ignored=ignored):
+		return True
+
 	# India cannot respawn when Mughals are alive (not vice versa -> Pakistan)
-	if iCiv == iIndia and player(iMughals).isAlive():
-		return False
-	
+	if iCiv == iIndia and iMughals not in ignored and player(iMughals).isAlive():
+		return True
+
 	# Exception during Japanese UHV
 	if player(iJapan).isHuman() and year().between(1920, 1945):
 		if iCiv in [iChina, iKorea, iMalays, iJava, iThailand]:
-			return False
-			
-	return True
+			return True
+
+	return False
 	
 # used: CvScreensInterface, MapDrawer, RFCUtils
 def canEverRespawn(iCiv, iGameTurn = None):

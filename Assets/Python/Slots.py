@@ -121,7 +121,8 @@ def getBirthsForTurn(iTurn):
 
 def getNextBirths():
 	for iTurns in range(turns(5), turns(10)):
-		births = getBirthsForTurn(turn() + iTurns)
+		# a collapse can bring a civilization into the world ahead of its date, and it needs no room making for it
+		births = getBirthsForTurn(turn() + iTurns).where(lambda iCiv: not player(iCiv).isAlive())
 		if births:
 			return births
 	
