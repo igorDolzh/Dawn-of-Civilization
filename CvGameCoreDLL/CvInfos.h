@@ -337,6 +337,7 @@ public:
 
 	int getGridX() const;									// Exposed to Python
 	int getGridY() const;									// Exposed to Python
+	int getEarliestYear() const;							// Exposed to Python
 
 	bool isRepeat() const;								// Exposed to Python
 	bool isTrade() const;									// Exposed to Python
@@ -404,6 +405,7 @@ protected:
 
 	int m_iGridX;
 	int m_iGridY;
+	int m_iEarliestYear;
 
 	bool m_bRepeat;
 	bool m_bTrade;

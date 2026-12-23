@@ -1251,6 +1251,7 @@ m_iAssetValue(0),
 m_iPowerValue(0),
 m_iGridX(0),
 m_iGridY(0),
+m_iEarliestYear(MIN_INT),
 m_bRepeat(false),
 m_bTrade(false),
 m_bDisable(false),
@@ -1379,6 +1380,12 @@ int CvTechInfo::getPowerValue() const
 int CvTechInfo::getGridX() const
 {
 	return m_iGridX;
+}
+
+// the first year in which the tech can be researched, traded for or discovered; MIN_INT when it has no such limit
+int CvTechInfo::getEarliestYear() const
+{
+	return m_iEarliestYear;
 }
 
 int CvTechInfo::getGridY() const
@@ -1591,6 +1598,7 @@ void CvTechInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bRiverTrade);
 	stream->Read(&m_iGridX);
 	stream->Read(&m_iGridY);
+	stream->Read(&m_iEarliestYear);
 
 	SAFE_DELETE_ARRAY(m_piDomainExtraMoves);
 	m_piDomainExtraMoves = new int[NUM_DOMAIN_TYPES];
@@ -1665,6 +1673,7 @@ void CvTechInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bRiverTrade);
 	stream->Write(m_iGridX);
 	stream->Write(m_iGridY);
+	stream->Write(m_iEarliestYear);
 
 	stream->Write(NUM_DOMAIN_TYPES, m_piDomainExtraMoves);
 	stream->Write(GC.getNumFlavorTypes(), m_piFlavorValue);
@@ -1730,6 +1739,7 @@ bool CvTechInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bRiverTrade, "bRiverTrade");
 	pXML->GetChildXmlValByName(&m_iGridX, "iGridX");
 	pXML->GetChildXmlValByName(&m_iGridY, "iGridY");
+	pXML->GetChildXmlValByName(&m_iEarliestYear, "iEarliestYear", MIN_INT);
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"CommerceFlexible"))
 	{
