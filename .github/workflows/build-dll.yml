@@ -134,7 +134,9 @@ jobs:
         env:
           TARGET: Release
         run: |
-          set MACROS=TOOLKIT="%TOOLKIT_ROOT%" PSDK="%PSDK_ROOT%"
+          rem PSAPI_VERSION 1: the Windows 10 psapi.h otherwise renames GetProcessMemoryInfo to the
+          rem kernel32 export K32GetProcessMemoryInfo, which the 2003 linker cannot resolve
+          set MACROS=TOOLKIT="%TOOLKIT_ROOT%" PSDK="%PSDK_ROOT%" CUSTOM_CFLAGS=/DPSAPI_VERSION=1 CUSTOM_LDFLAGS=psapi.lib
           rem no fastdep: it only records header dependencies for incremental builds, every build
           rem here is clean, and it needs the Visual C++ 2010 runtime, which runners do not carry
           nmake %MACROS% source_list || exit /b 1
