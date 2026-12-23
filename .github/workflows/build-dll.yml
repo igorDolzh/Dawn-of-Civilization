@@ -1,0 +1,149 @@
+# Builds Assets/CvGameCoreDLL.dll from CvGameCoreDLL/ on a Windows runner.
+#
+# Civilization IV only loads a DLL built with the Visual C++ Toolkit 2003 against its Boost 1.32
+# and Python 2.4, both of which are already in CvGameCoreDLL/. The toolkit itself is not, and its
+# InstallShield installer will not run on a modern Windows Server image, so a pre-extracted copy is
+# downloaded instead - the same files appveyor.yml installs, repackaged by the K-Mod project for
+# exactly this purpose. Every download is pinned by hash, so a changed file fails the build rather
+# than quietly entering the DLL.
+#
+# The Makefile also wants a Windows SDK in the old flat layout (Include/windows.h, Lib/kernel32.lib,
+# Bin/rc.exe). Runners only carry the versioned Windows 10 SDK, so a flat copy of it is assembled.
+#
+# The DLL is uploaded as an artifact, not committed: a DLL is reviewed by playing it, and nothing
+# should land in Assets before someone has.
+#
+# Adapted from https://github.com/magnublo/Civ4-K-Mod/blob/master/.github/workflows/build-civ4-dll.yml
+
+name: Build DLL
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "CvGameCoreDLL/**"
+      - ".github/workflows/build-dll.yml"
+
+concurrency:
+  group: build-dll-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    env:
+      TOOLKIT_ROOT: C:\Program Files (x86)\Microsoft Visual C++ Toolkit 2003
+      DEPS_URL: https://github.com/magnublo/Civ4-K-Mod/releases/download/build-deps/v1
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      # for nmake; the 2003 toolkit ships a compiler and linker but no make
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+
+      - name: Cache the 2003 toolkit
+        id: cache-toolkit
+        uses: actions/cache@v4
+        with:
+          path: C:\Program Files (x86)\Microsoft Visual C++ Toolkit 2003
+          key: vc2003-toolkit-a26ba207
+
+      - name: Install the 2003 toolkit
+        if: steps.cache-toolkit.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $pinned = @{
+            "vc2003-toolkit.zip" = "a26ba207fc0b168958f4404561a8869379b38e00768742fb4057f6d6d27e466a"
+            "msvcrt.lib"         = "e888617fbd2e153645b92122deab1c6ec437905431243c43aa7310164c0e7779"
+            "msvcrtd.lib"        = "13d61e8adb2892ad046499a19ce4ab6591b365c8bb22c8d4f9d1db7146d3b8e5"
+            "msvcprt.lib"        = "b481ce2150f0a0dc747f2811a94de18ed5f2c4e3cf7a09e4d64141f07ffc502c"
+          }
+
+          $downloads = Join-Path $env:RUNNER_TEMP "deps"
+          New-Item $downloads -ItemType Directory -Force | Out-Null
+
+          foreach ($name in $pinned.Keys) {
+            $file = Join-Path $downloads $name
+            Invoke-WebRequest "$env:DEPS_URL/$name" -OutFile $file -UseBasicParsing
+            $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+            if ($hash -ne $pinned[$name]) {
+              throw "$name has hash $hash, expected $($pinned[$name])"
+            }
+          }
+
+          $extracted = Join-Path $env:RUNNER_TEMP "toolkit"
+          Expand-Archive (Join-Path $downloads "vc2003-toolkit.zip") -DestinationPath $extracted -Force
+          Copy-Item (Join-Path $extracted "Program Files\Microsoft Visual C++ Toolkit 2003") $env:TOOLKIT_ROOT -Recurse -Force
+
+          foreach ($lib in @("msvcrt.lib", "msvcrtd.lib", "msvcprt.lib")) {
+            Copy-Item (Join-Path $downloads $lib) (Join-Path $env:TOOLKIT_ROOT "lib") -Force
+          }
+
+          if (-not (Test-Path (Join-Path $env:TOOLKIT_ROOT "bin\cl.exe"))) {
+            throw "cl.exe missing after extraction"
+          }
+
+      - name: Assemble a flat Windows SDK
+        shell: pwsh
+        run: |
+          $kit = "C:\Program Files (x86)\Windows Kits\10"
+          $version = (Get-ChildItem "$kit\Include" -Directory |
+            Where-Object { Test-Path "$($_.FullName)\um\windows.h" } |
+            Sort-Object Name -Descending | Select-Object -First 1).Name
+          if (-not $version) { throw "No Windows 10 SDK found under $kit" }
+          Write-Host "Windows SDK $version"
+
+          $sdk = Join-Path $env:RUNNER_TEMP "psdk"
+          foreach ($dir in @("Bin", "Include", "Lib")) {
+            New-Item "$sdk\$dir" -ItemType Directory -Force | Out-Null
+          }
+
+          Copy-Item "$kit\bin\$version\x86\rc.exe" "$sdk\Bin\" -Force
+          if (Test-Path "$kit\bin\$version\x86\rcdll.dll") {
+            Copy-Item "$kit\bin\$version\x86\rcdll.dll" "$sdk\Bin\" -Force
+          }
+
+          # earlier directories win, matching the order the headers are meant to be searched in
+          foreach ($sub in @("shared", "um", "ucrt")) {
+            Get-ChildItem "$kit\Include\$version\$sub" | ForEach-Object {
+              $target = Join-Path "$sdk\Include" $_.Name
+              if (-not (Test-Path $target)) { Copy-Item $_.FullName $target -Recurse -Force }
+            }
+          }
+
+          foreach ($sub in @("um", "ucrt")) {
+            Get-ChildItem "$kit\Lib\$version\$sub\x86" -File | ForEach-Object {
+              $target = Join-Path "$sdk\Lib" $_.Name
+              if (-not (Test-Path $target)) { Copy-Item $_.FullName $target -Force }
+            }
+          }
+
+          "PSDK_ROOT=$sdk" | Out-File $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Build
+        working-directory: CvGameCoreDLL
+        shell: cmd
+        env:
+          TARGET: Release
+        run: |
+          set MACROS=TOOLKIT="%TOOLKIT_ROOT%" PSDK="%PSDK_ROOT%"
+          nmake %MACROS% source_list || exit /b 1
+          nmake %MACROS% fastdep || exit /b 1
+          nmake %MACROS% precompile || exit /b 1
+          bin\jom %MACROS% build || exit /b 1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CvGameCoreDLL
+          if-no-files-found: error
+          path: |
+            CvGameCoreDLL/Release/CvGameCoreDLL.dll
+            CvGameCoreDLL/Release/CvGameCoreDLL.pdb
