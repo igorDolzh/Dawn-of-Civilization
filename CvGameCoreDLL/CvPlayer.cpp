@@ -15272,6 +15272,14 @@ void CvPlayer::doResearch()
 	{
 		bForceResearchChoice = false;
 
+		// The queue is only checked with canEverResearch when a tech is queued, and its head is taken
+		// as the current research without asking again, so a tech queued behind its prerequisites was
+		// researched however far before its earliest year it came up. Choose again instead.
+		if (getCurrentResearch() != NO_TECH && !canResearch(getCurrentResearch()))
+		{
+			clearResearchQueue();
+		}
+
 		if (getCurrentResearch() == NO_TECH)
 		{
 			if (getID() == GC.getGameINLINE().getActivePlayer())
