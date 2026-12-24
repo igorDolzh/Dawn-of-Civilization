@@ -15292,7 +15292,29 @@ void CvPlayer::doResearch()
 		{
 			//int iOverflow = (100 * calculateResearchRate()) / std::max(1, calculateResearchModifier(eCurrentTech));
 			int iOverflow = calculateResearchRate();
-			changeOverflowResearch(iOverflow);
+
+			bool bAnyResearchable = false;
+			for (int iTech = 0; iTech < GC.getNumTechInfos(); iTech++)
+			{
+				if (canResearch((TechTypes)iTech))
+				{
+					bAnyResearchable = true;
+					break;
+				}
+			}
+
+			if (bAnyResearchable)
+			{
+				changeOverflowResearch(iOverflow);
+			}
+			else
+			{
+				// Everything within reach is still before its earliest year. Banked as overflow, this
+				// research completed techs the moment their year arrived, unseen and unchosen, so it
+				// goes to the treasury instead, along with anything already banked.
+				changeGold(iOverflow + getOverflowResearch());
+				setOverflowResearch(0);
+			}
 		}
 		else
 		{
