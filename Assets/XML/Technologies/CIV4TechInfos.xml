@@ -699,6 +699,7 @@
 			<bMapCentering>1</bMapCentering>
 			<iGridX>3</iGridX>
 			<iGridY>11</iGridY>
+			<iEarliestYear>-1500</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_SCIENCE</FlavorType>
@@ -780,7 +781,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>4</iGridX>
 			<iGridY>1</iGridY>
-			<iEarliestYear>-2000</iEarliestYear>
+			<iEarliestYear>-1500</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_MILITARY</FlavorType>
@@ -816,7 +817,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>4</iGridX>
 			<iGridY>3</iGridY>
-			<iEarliestYear>-2000</iEarliestYear>
+			<iEarliestYear>-1500</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GROWTH</FlavorType>
@@ -851,7 +852,7 @@
 			<bBridgeBuilding>1</bBridgeBuilding>
 			<iGridX>4</iGridX>
 			<iGridY>5</iGridY>
-			<iEarliestYear>-2000</iEarliestYear>
+			<iEarliestYear>-1500</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_SCIENCE</FlavorType>
@@ -895,7 +896,7 @@
 			<bVassalTrading>1</bVassalTrading>
 			<iGridX>4</iGridX>
 			<iGridY>7</iGridY>
-			<iEarliestYear>-2000</iEarliestYear>
+			<iEarliestYear>-500</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_MILITARY</FlavorType>
@@ -936,7 +937,7 @@
 			<bTechTrading>1</bTechTrading>
 			<iGridX>4</iGridX>
 			<iGridY>9</iGridY>
-			<iEarliestYear>-2000</iEarliestYear>
+			<iEarliestYear>-1500</iEarliestYear>
 			<CommerceFlexible>
 				<bFlexible>0</bFlexible>
 				<bFlexible>0</bFlexible>
@@ -979,7 +980,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>4</iGridX>
 			<iGridY>11</iGridY>
-			<iEarliestYear>-2000</iEarliestYear>
+			<iEarliestYear>-1000</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_RELIGION</FlavorType>
@@ -1013,7 +1014,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>4</iGridX>
 			<iGridY>13</iGridY>
-			<iEarliestYear>-2000</iEarliestYear>
+			<iEarliestYear>-1500</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GOLD</FlavorType>
@@ -1050,7 +1051,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>5</iGridX>
 			<iGridY>1</iGridY>
-			<iEarliestYear>-800</iEarliestYear>
+			<iEarliestYear>-700</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_MILITARY</FlavorType>
@@ -1087,7 +1088,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>5</iGridX>
 			<iGridY>3</iGridY>
-			<iEarliestYear>-800</iEarliestYear>
+			<iEarliestYear>-700</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
@@ -1122,7 +1123,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>5</iGridX>
 			<iGridY>5</iGridY>
-			<iEarliestYear>-800</iEarliestYear>
+			<iEarliestYear>-400</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_CULTURE</FlavorType>
@@ -1158,7 +1159,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>5</iGridX>
 			<iGridY>7</iGridY>
-			<iEarliestYear>-800</iEarliestYear>
+			<iEarliestYear>-700</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GOLD</FlavorType>
@@ -1192,7 +1193,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>5</iGridX>
 			<iGridY>9</iGridY>
-			<iEarliestYear>-800</iEarliestYear>
+			<iEarliestYear>-700</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_ADMIN</FlavorType>
@@ -1230,7 +1231,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>5</iGridX>
 			<iGridY>11</iGridY>
-			<iEarliestYear>-800</iEarliestYear>
+			<iEarliestYear>-500</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_SCIENCE</FlavorType>
@@ -1268,7 +1269,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>5</iGridX>
 			<iGridY>13</iGridY>
-			<iEarliestYear>-800</iEarliestYear>
+			<iEarliestYear>-700</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GROWTH</FlavorType>
@@ -1313,7 +1314,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>6</iGridX>
 			<iGridY>1</iGridY>
-			<iEarliestYear>-500</iEarliestYear>
+			<iEarliestYear>-400</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_MILITARY</FlavorType>
@@ -1350,7 +1351,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>6</iGridX>
 			<iGridY>3</iGridY>
-			<iEarliestYear>-500</iEarliestYear>
+			<iEarliestYear>-400</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_MILITARY</FlavorType>
@@ -1386,7 +1387,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>6</iGridX>
 			<iGridY>5</iGridY>
-			<iEarliestYear>-500</iEarliestYear>
+			<iEarliestYear>-400</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_CULTURE</FlavorType>
@@ -1420,7 +1421,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>6</iGridX>
 			<iGridY>7</iGridY>
-			<iEarliestYear>-500</iEarliestYear>
+			<iEarliestYear>-400</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_CULTURE</FlavorType>
@@ -1459,7 +1460,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>6</iGridX>
 			<iGridY>9</iGridY>
-			<iEarliestYear>-500</iEarliestYear>
+			<iEarliestYear>-400</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_ADMIN</FlavorType>
@@ -1494,7 +1495,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>6</iGridX>
 			<iGridY>11</iGridY>
-			<iEarliestYear>-500</iEarliestYear>
+			<iEarliestYear>-400</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_SCIENCE</FlavorType>
@@ -1531,7 +1532,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>6</iGridX>
 			<iGridY>13</iGridY>
-			<iEarliestYear>-500</iEarliestYear>
+			<iEarliestYear>1</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_RELIGION</FlavorType>
@@ -1573,7 +1574,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>7</iGridX>
 			<iGridY>1</iGridY>
-			<iEarliestYear>-200</iEarliestYear>
+			<iEarliestYear>300</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GOLD</FlavorType>
@@ -1615,7 +1616,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>7</iGridX>
 			<iGridY>3</iGridY>
-			<iEarliestYear>-200</iEarliestYear>
+			<iEarliestYear>300</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_MILITARY</FlavorType>
@@ -1653,7 +1654,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>7</iGridX>
 			<iGridY>5</iGridY>
-			<iEarliestYear>-200</iEarliestYear>
+			<iEarliestYear>300</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
@@ -1694,7 +1695,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>7</iGridX>
 			<iGridY>7</iGridY>
-			<iEarliestYear>-200</iEarliestYear>
+			<iEarliestYear>300</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_SCIENCE</FlavorType>
@@ -1734,7 +1735,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>7</iGridX>
 			<iGridY>9</iGridY>
-			<iEarliestYear>-200</iEarliestYear>
+			<iEarliestYear>300</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GOLD</FlavorType>
@@ -1777,7 +1778,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>7</iGridX>
 			<iGridY>11</iGridY>
-			<iEarliestYear>-200</iEarliestYear>
+			<iEarliestYear>300</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_ADMIN</FlavorType>
@@ -1826,7 +1827,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>7</iGridX>
 			<iGridY>13</iGridY>
-			<iEarliestYear>-200</iEarliestYear>
+			<iEarliestYear>622</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_RELIGION</FlavorType>
@@ -1868,7 +1869,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>8</iGridX>
 			<iGridY>1</iGridY>
-			<iEarliestYear>200</iEarliestYear>
+			<iEarliestYear>700</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_MILITARY</FlavorType>
@@ -1911,7 +1912,7 @@
 			<bIrrigation>1</bIrrigation>
 			<iGridX>8</iGridX>
 			<iGridY>3</iGridY>
-			<iEarliestYear>200</iEarliestYear>
+			<iEarliestYear>700</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GROWTH</FlavorType>
@@ -1948,7 +1949,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>8</iGridX>
 			<iGridY>5</iGridY>
-			<iEarliestYear>200</iEarliestYear>
+			<iEarliestYear>700</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GOLD</FlavorType>
@@ -1986,7 +1987,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>8</iGridX>
 			<iGridY>7</iGridY>
-			<iEarliestYear>200</iEarliestYear>
+			<iEarliestYear>700</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GOLD</FlavorType>
@@ -2023,7 +2024,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>8</iGridX>
 			<iGridY>9</iGridY>
-			<iEarliestYear>200</iEarliestYear>
+			<iEarliestYear>700</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_CULTURE</FlavorType>
@@ -2068,7 +2069,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>8</iGridX>
 			<iGridY>11</iGridY>
-			<iEarliestYear>200</iEarliestYear>
+			<iEarliestYear>700</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_SCIENCE</FlavorType>
@@ -2102,7 +2103,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>8</iGridX>
 			<iGridY>13</iGridY>
-			<iEarliestYear>200</iEarliestYear>
+			<iEarliestYear>1000</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_RELIGION</FlavorType>
@@ -2142,7 +2143,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>9</iGridX>
 			<iGridY>1</iGridY>
-			<iEarliestYear>700</iEarliestYear>
+			<iEarliestYear>1100</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_MILITARY</FlavorType>
@@ -2178,7 +2179,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>9</iGridX>
 			<iGridY>3</iGridY>
-			<iEarliestYear>700</iEarliestYear>
+			<iEarliestYear>1100</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_MILITARY</FlavorType>
@@ -2216,7 +2217,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>9</iGridX>
 			<iGridY>5</iGridY>
-			<iEarliestYear>700</iEarliestYear>
+			<iEarliestYear>1100</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GOLD</FlavorType>
@@ -2254,7 +2255,7 @@
 			<bMapTrading>1</bMapTrading>
 			<iGridX>9</iGridX>
 			<iGridY>7</iGridY>
-			<iEarliestYear>700</iEarliestYear>
+			<iEarliestYear>1100</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_ADMIN</FlavorType>
@@ -2293,7 +2294,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>9</iGridX>
 			<iGridY>9</iGridY>
-			<iEarliestYear>700</iEarliestYear>
+			<iEarliestYear>1100</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_SCIENCE</FlavorType>
@@ -2338,7 +2339,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>9</iGridX>
 			<iGridY>11</iGridY>
-			<iEarliestYear>700</iEarliestYear>
+			<iEarliestYear>1100</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_CULTURE</FlavorType>
@@ -2382,7 +2383,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>9</iGridX>
 			<iGridY>13</iGridY>
-			<iEarliestYear>700</iEarliestYear>
+			<iEarliestYear>1100</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_ADMIN</FlavorType>
@@ -2424,7 +2425,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>10</iGridX>
 			<iGridY>1</iGridY>
-			<iEarliestYear>1300</iEarliestYear>
+			<iEarliestYear>1400</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_MILITARY</FlavorType>
@@ -2458,7 +2459,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>10</iGridX>
 			<iGridY>3</iGridY>
-			<iEarliestYear>1300</iEarliestYear>
+			<iEarliestYear>1400</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GOLD</FlavorType>
@@ -2500,7 +2501,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>10</iGridX>
 			<iGridY>5</iGridY>
-			<iEarliestYear>1300</iEarliestYear>
+			<iEarliestYear>1400</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GOLD</FlavorType>
@@ -2539,7 +2540,7 @@
 			<bExtraWaterSeeFrom>1</bExtraWaterSeeFrom>
 			<iGridX>10</iGridX>
 			<iGridY>7</iGridY>
-			<iEarliestYear>1300</iEarliestYear>
+			<iEarliestYear>1400</iEarliestYear>
 			<TerrainTrades>
 				<TerrainTrade>
 					<TerrainType>TERRAIN_OCEAN</TerrainType>
@@ -2579,7 +2580,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>10</iGridX>
 			<iGridY>9</iGridY>
-			<iEarliestYear>1300</iEarliestYear>
+			<iEarliestYear>1400</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_SCIENCE</FlavorType>
@@ -2621,7 +2622,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>10</iGridX>
 			<iGridY>11</iGridY>
-			<iEarliestYear>1300</iEarliestYear>
+			<iEarliestYear>1400</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_ADMIN</FlavorType>
@@ -2666,7 +2667,7 @@
 			<bGoodyTech>0</bGoodyTech>
 			<iGridX>10</iGridX>
 			<iGridY>13</iGridY>
-			<iEarliestYear>1300</iEarliestYear>
+			<iEarliestYear>1400</iEarliestYear>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_CULTURE</FlavorType>
