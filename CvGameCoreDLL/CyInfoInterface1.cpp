@@ -73,6 +73,7 @@ void CyInfoPythonInterface1()
 		.def("getPowerValue", &CvTechInfo::getPowerValue, "int ()")
 
 		.def("getGridX", &CvTechInfo::getGridX, "int ()")
+		.def("getEarliestYear", &CvTechInfo::getEarliestYear, "int ()")
 		.def("getGridY", &CvTechInfo::getGridY, "int ()")
 
 		.def("isRepeat", &CvTechInfo::isRepeat, "bool ()")

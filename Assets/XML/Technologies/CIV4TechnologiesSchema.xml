@@ -45,6 +45,7 @@
 	<ElementType name="bWaterWork" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iGridX" content="textOnly" dt:type="int"/>
 	<ElementType name="iGridY" content="textOnly" dt:type="int"/>
+	<ElementType name="iEarliestYear" content="textOnly" dt:type="int"/>
 	<ElementType name="DomainType" content="textOnly"/>
 	<ElementType name="iExtraMoves" content="textOnly" dt:type="int"/>
 	<ElementType name="DomainExtraMove" content="eltOnly">
@@ -136,6 +137,7 @@
 		<element type="bWaterWork" minOccurs="0"/>
 		<element type="iGridX"/>
 		<element type="iGridY"/>
+		<element type="iEarliestYear" minOccurs="0"/>
 		<element type="DomainExtraMoves" minOccurs="0"/>
 		<element type="CommerceFlexible" minOccurs="0"/>
 		<element type="TerrainTrades" minOccurs="0"/>
