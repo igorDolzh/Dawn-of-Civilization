@@ -725,7 +725,8 @@ public:
 	void updateExtraSpecialistYield();
 
 	int getCommerceRate(CommerceTypes eIndex) const;									// Exposed to Python
-	int getCommerceRateTimes100(CommerceTypes eIndex) const;									// Exposed to Python
+	int getCommerceRateTimes100(CommerceTypes eIndex) const;
+	int getRawCommerceRateTimes100(CommerceTypes eIndex) const;									// Exposed to Python
 	int getCommerceFromPercent(CommerceTypes eIndex, int iYieldRate) const;			// Exposed to Python
 	int getBaseCommerceRate(CommerceTypes eIndex) const;												// Exposed to Python
 	int getBaseCommerceRateTimes100(CommerceTypes eIndex) const;												// Exposed to Python

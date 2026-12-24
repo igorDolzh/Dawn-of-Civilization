@@ -10854,6 +10854,12 @@ int CvCity::getCommerceRate(CommerceTypes eIndex) const
 	return getCommerceRateTimes100(eIndex) / 100;
 }
 
+// what this city contributes to its owner's running total, before the no espionage option folds espionage into culture
+int CvCity::getRawCommerceRateTimes100(CommerceTypes eIndex) const
+{
+	return m_aiCommerceRate[eIndex];
+}
+
 int CvCity::getCommerceRateTimes100(CommerceTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");

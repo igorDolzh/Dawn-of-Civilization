@@ -1337,7 +1337,7 @@ public:
 	int getSatelliteExtraCommerce(CommerceTypes eCommerce) const;
 
 	// Leoreth
-	void verifyCommerceRates(CommerceTypes eCommerce) const;
+	void verifyCommerceRates(CommerceTypes eCommerce);
 
 	PeriodTypes getPeriod() const;
 

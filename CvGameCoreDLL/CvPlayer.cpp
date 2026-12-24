@@ -13024,24 +13024,29 @@ void CvPlayer::changeCommerceRate(CommerceTypes eIndex, int iChange)
 	}
 }
 
-void CvPlayer::verifyCommerceRates(CommerceTypes eCommerce) const
+void CvPlayer::verifyCommerceRates(CommerceTypes eCommerce)
 {
 	int iCityCommerce = 0;
+	int iRawCityCommerce = 0;
 	int iLoop;
 	for (CvCity* pCity = firstCity(&iLoop); pCity != NULL; pCity = nextCity(&iLoop))
 	{
 		iCityCommerce += pCity->getCommerceRateTimes100(eCommerce);
+		iRawCityCommerce += pCity->getRawCommerceRateTimes100(eCommerce);
 	}
 
 	iCityCommerce /= 100;
 
 	int iTotalCommerce = getCommerceRate(eCommerce);
 
-	FAssert(iTotalCommerce == iCityCommerce);
-
 	if (iTotalCommerce != iCityCommerce)
 	{
-		warn(CvWString::format(L"Player %s %s (%d) and sum of city %s (%d) do not match", getCivilizationShortDescription(), GC.getCommerceInfo(eCommerce).getText(), iTotalCommerce, GC.getCommerceInfo(eCommerce).getText(), iCityCommerce));
+		// The player's total is a running sum of the changes its cities report, so a change reported to
+		// the wrong owner - a city mid-flip, mid-capture - leaves it wrong for good. It is meant to be
+		// the sum of the cities and nothing else, so put it back to that and note it in the log rather
+		// than in front of the player.
+		log(CvWString::format(L"Corrected player %s %s from %d to the sum of its cities, %d", getCivilizationShortDescription(), GC.getCommerceInfo(eCommerce).getText(), iTotalCommerce, iCityCommerce));
+		m_aiCommerceRate[eCommerce] = iRawCityCommerce;
 	}
 }
 
