@@ -15296,6 +15296,15 @@ void CvPlayer::doResearch()
 		}
 
 		TechTypes eCurrentTech = getCurrentResearch();
+
+		// whatever chose it - the queue, the AI, the player - research only ever goes into a tech that
+		// canResearch allows this turn
+		if (eCurrentTech != NO_TECH && !canResearch(eCurrentTech))
+		{
+			clearResearchQueue();
+			eCurrentTech = NO_TECH;
+		}
+
 		if (eCurrentTech == NO_TECH)
 		{
 			//int iOverflow = (100 * calculateResearchRate()) / std::max(1, calculateResearchModifier(eCurrentTech));

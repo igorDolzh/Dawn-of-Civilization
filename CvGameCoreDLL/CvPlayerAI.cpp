@@ -3642,7 +3642,9 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 		{
 			if ((eIgnoreAdvisor == NO_ADVISOR) || (GC.getTechInfo((TechTypes)iI).getAdvisorType() != eIgnoreAdvisor))
 			{
-				if (canEverResearch((TechTypes)iI))
+				// not before its time: chosen here, a tech went straight into the research queue and
+				// doResearch applied the turn's research to it
+				if (canEverResearch((TechTypes)iI) && GC.getGameINLINE().getGameTurnYear() >= GC.getTechInfo((TechTypes)iI).getEarliestYear())
 				{
 					if (!(kTeam.isHasTech((TechTypes)iI)))
 					{
