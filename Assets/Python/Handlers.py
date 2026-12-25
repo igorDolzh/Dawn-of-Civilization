@@ -52,5 +52,6 @@ import Terraforming
 import UniquePowers
 import Urbanisation
 import Victories
+import Waves
 import Wonders
 import WorldWars

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- barbarian hordes that march on a dominant empire's frontier, see Waves.py -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_BARBARIAN_WAVE</Tag>
+		<English>A barbarian horde of %d1 warriors is marching on %s2!</English>
+		<French>A barbarian horde of %d1 warriors is marching on %s2!</French>
+		<German>A barbarian horde of %d1 warriors is marching on %s2!</German>
+		<Italian>A barbarian horde of %d1 warriors is marching on %s2!</Italian>
+		<Spanish>A barbarian horde of %d1 warriors is marching on %s2!</Spanish>
+	</TEXT>
+</Civ4GameText>
