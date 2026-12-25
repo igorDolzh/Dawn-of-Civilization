@@ -96,8 +96,26 @@ def spawnHorde(iPlayer, city, plot, iSize, iExperience):
 	return len(horde)
 
 
+# set again on every load, so each session shows once that the hordes are in play
+bAnnounced = False
+
+
+def announce():
+	global bAnnounced
+	if bAnnounced:
+		return
+	bAnnounced = True
+
+	iInterval = max(1, turns(iWaveInterval))
+	iNextCheck = turn() + (iInterval - turn() % iInterval) % iInterval
+	log.log(WAVES_LOG, "Turn %d: barbarian waves loaded, next check on turn %d", turn(), iNextCheck)
+	message(active(), "TXT_KEY_BARBARIAN_WAVES_ACTIVE", iNextCheck - turn(), color=iRed, force=True)
+
+
 @handler("BeginGameTurn")
 def checkBarbarianWaves():
+	announce()
+
 	if year() < year(iWaveStartYear):
 		return
 

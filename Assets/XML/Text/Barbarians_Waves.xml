@@ -9,4 +9,12 @@
 		<Italian>A barbarian horde of %d1 warriors is marching on %s2!</Italian>
 		<Spanish>A barbarian horde of %d1 warriors is marching on %s2!</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BARBARIAN_WAVES_ACTIVE</Tag>
+		<English>Barbarian waves are active: the frontier will be tested in %d1 turns.</English>
+		<French>Barbarian waves are active: the frontier will be tested in %d1 turns.</French>
+		<German>Barbarian waves are active: the frontier will be tested in %d1 turns.</German>
+		<Italian>Barbarian waves are active: the frontier will be tested in %d1 turns.</Italian>
+		<Spanish>Barbarian waves are active: the frontier will be tested in %d1 turns.</Spanish>
+	</TEXT>
 </Civ4GameText>
