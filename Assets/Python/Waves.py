@@ -13,14 +13,14 @@ from Events import handler
 iWaveStartYear = -500
 
 # how often a horde can come, before scaling to the game speed
-iWaveInterval = 8
+iWaveInterval = 5
 
 # dominance is the player's share of the cities held by the major civilizations
-iMinDominance = 40
-iMinCities = 12
+iMinDominance = 30
+iMinCities = 8
 
-iMaxHordes = 4
-iMaxHordeSize = 12
+iMaxHordes = 6
+iMaxHordeSize = 16
 
 lHordeRoles = [iAttack, iCityAttack, iShock, iCounter, iAttack, iSiege]
 
@@ -104,9 +104,9 @@ def checkBarbarianWaves():
 		return
 
 	iEra = player(iPlayer).getCurrentEra()
-	iNumHordes = min(iMaxHordes, 1 + iCities / 20)
-	iHordeSize = min(iMaxHordeSize, 2 + iEra + iCities / 10)
-	iExperience = 2 * iEra
+	iNumHordes = min(iMaxHordes, 1 + iCities / 12)
+	iHordeSize = min(iMaxHordeSize, 4 + iEra + iCities / 8)
+	iExperience = 3 + 2 * iEra
 
 	frontier = cities.owner(iPlayer).where(lambda city: getSpawnPlot(city, iPlayer) is not None)
 
