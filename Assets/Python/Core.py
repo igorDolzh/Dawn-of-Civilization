@@ -623,6 +623,12 @@ def makeUnits(iPlayer, iUnit, plot, iNumUnits = 1, iUnitAI = UnitAITypes.NO_UNIT
 	if iUnit < 0:
 		raise Exception("Invalid unit")
 
+	# a civilization without a slot resolves to a NullPlayer, whose initUnit returns the NullPlayer
+	# itself; handed on as a unit, it ends up as a key in data.units, where it breaks the eviction
+	# every turn and the pickling on every save
+	if not player(iPlayer):
+		return CreatedUnits([])
+
 	x, y = location(plot)
 	
 	units = []
@@ -874,6 +880,8 @@ def player(identifier = None):
 	
 	if isinstance(identifier, Civ):
 		iPlayer = slot(identifier)
+		# the barbarians always have their player, whether or not the slot table was told
+		if iPlayer < 0 and identifier == iBarbarian: return gc.getPlayer(gc.getBARBARIAN_PLAYER())
 		if iPlayer < 0: return NullPlayer()
 		return gc.getPlayer(iPlayer)
 		

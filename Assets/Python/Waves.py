@@ -90,7 +90,9 @@ def spawnHorde(iPlayer, city, plot, iSize, iExperience):
 		return 0
 
 	for iUnit, iUnitAI in horde:
-		makeUnits(iBarbarian, iUnit, plot, 1, iUnitAI).experience(iExperience)
+		# the barbarian player straight from the DLL: slot(iBarbarian) holds nothing in some games, and
+		# player() then answers with a NullPlayer whose every "unit" is the NullPlayer again
+		makeUnits(barbarian(), iUnit, plot, 1, iUnitAI).experience(iExperience)
 
 	message(iPlayer, "TXT_KEY_BARBARIAN_WAVE", len(horde), city.getName(), color=iRed, button=infos.unit(horde[0][0]).getButton(), location=plot, force=True)
 	return len(horde)

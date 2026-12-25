@@ -38,9 +38,16 @@ class UnitDict(dict):
 			dict.__setitem__(self, key, value)
 	
 	def evict(self):
-		for iOwner, iID in self.keys():
+		for key in self.keys():
+			# anything but an (owner, id) pair got here by mistake - a NullPlayer passed as a unit -
+			# and cannot be saved, so it goes too
+			if not isinstance(key, tuple) or len(key) != 2:
+				del self[key]
+				continue
+			
+			iOwner, iID = key
 			if not gc.getPlayer(iOwner).getUnit(iID).isExisting():
-				del self[(iOwner, iID)]
+				del self[key]
 
 
 class CivData:
