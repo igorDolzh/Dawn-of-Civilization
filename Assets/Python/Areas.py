@@ -307,6 +307,7 @@ iArgentina :	[(33, 17), (34, 17), (35, 17), (36, 17), (37, 17), (38, 17), (39, 1
 # Australia is IMPACT_SIGNIFICANT. So nothing caught it. The result was not a slow turn; it was a
 # turn that never ended, and it arrived the moment a conquest revealed enough new map to matter.
 lWorldHistorical = [
+	iRome,
 	iAustralia,
 ]
 
