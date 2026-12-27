@@ -998,7 +998,7 @@ def calculateStability(iPlayer):
 	iMilitaryStability = iWarSuccessStability + iWarWearinessStability
 	
 	# apply barbarian losses
-	iBarbarianLossesStability = -min(10, data.players[iPlayer].iBarbarianLosses)
+	iBarbarianLossesStability = -min(2, data.players[iPlayer].iBarbarianLosses)
 	
 	lParameters[iParameterBarbarianLosses] = iBarbarianLossesStability
 	
