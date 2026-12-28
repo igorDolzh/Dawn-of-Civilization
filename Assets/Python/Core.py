@@ -613,7 +613,11 @@ def missionary(iReligion):
 
 
 def makeUnit(iPlayer, iUnit, plot, iUnitAI = UnitAITypes.NO_UNITAI):
-	return makeUnits(iPlayer, iUnit, plot, 1, iUnitAI).one()
+	# None when there was no player to make it for, see makeUnits
+	created = makeUnits(iPlayer, iUnit, plot, 1, iUnitAI)
+	if not created:
+		return None
+	return created.one()
 
 
 def makeUnits(iPlayer, iUnit, plot, iNumUnits = 1, iUnitAI = UnitAITypes.NO_UNITAI):
@@ -880,8 +884,11 @@ def player(identifier = None):
 	
 	if isinstance(identifier, Civ):
 		iPlayer = slot(identifier)
-		# the barbarians always have their player, whether or not the slot table was told
-		if iPlayer < 0 and identifier == iBarbarian: return gc.getPlayer(gc.getBARBARIAN_PLAYER())
+		# the barbarians and the independents always have their player, whether or not the slot
+		# table was told - in some games it was not, and every unit made for them came out null
+		if iPlayer < 0 and identifier in [iIndependent, iIndependent2, iNative, iBarbarian]:
+			iPlayer = next((i for i in range(gc.getMAX_PLAYERS()) if gc.getPlayer(i).getCivilizationType() == identifier), -1)
+			if identifier == iBarbarian and iPlayer < 0: iPlayer = gc.getBARBARIAN_PLAYER()
 		if iPlayer < 0: return NullPlayer()
 		return gc.getPlayer(iPlayer)
 		

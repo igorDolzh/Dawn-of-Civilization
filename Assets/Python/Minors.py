@@ -327,6 +327,8 @@ class Barbarians(object):
 		
 		for iUnit, plot in zip(self.get_spawn_units(), lSpawnPlots):
 			unit = makeUnit(self.get_owner(), iUnit, plot, self.get_unit_ai(iUnit, plot))
+			if unit is None:
+				continue
 			
 			data.units[unit].spawn_data = self.spawn_data()
 			
