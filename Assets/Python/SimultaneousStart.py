@@ -103,9 +103,12 @@ def advancedPlayer():
 # America with nothing between them at turn one, the Netherlands already holds the Low Countries,
 # and South Africa is one of the twenty civilizations the array limit keeps out, which would have
 # left the Zulu alone at the bottom of the continent.
+#
+# Rome in place of Italy, the one exception to nations that still exist: the two share a peninsula
+# and could not both start on it, and Rome is the one wanted to be played.
 lSimultaneousCivs = [
 	# Europe
-	iFrance, iSpain, iPortugal, iEngland, iGermany, iItaly, iNetherlands, iPoland, iSweden,
+	iFrance, iSpain, iPortugal, iEngland, iGermany, iRome, iNetherlands, iPoland, iSweden,
 	iRussia, iOttomans,
 
 	# Asia
