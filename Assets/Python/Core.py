@@ -321,6 +321,14 @@ def slot(iCiv):
 	if iCiv in data.dSlots:
 		return data.dSlots[iCiv]
 
+	# the barbarians and the independents always have their player, whether or not the slot table
+	# was told - in some games it was not, and everything done for them went to player -1
+	if iCiv in [iIndependent, iIndependent2, iNative]:
+		return next((i for i in range(gc.getMAX_PLAYERS()) if gc.getPlayer(i).getCivilizationType() == iCiv), -1)
+
+	if iCiv == iBarbarian:
+		return gc.getBARBARIAN_PLAYER()
+
 	return -1
 
 
@@ -884,11 +892,6 @@ def player(identifier = None):
 	
 	if isinstance(identifier, Civ):
 		iPlayer = slot(identifier)
-		# the barbarians and the independents always have their player, whether or not the slot
-		# table was told - in some games it was not, and every unit made for them came out null
-		if iPlayer < 0 and identifier in [iIndependent, iIndependent2, iNative, iBarbarian]:
-			iPlayer = next((i for i in range(gc.getMAX_PLAYERS()) if gc.getPlayer(i).getCivilizationType() == identifier), -1)
-			if identifier == iBarbarian and iPlayer < 0: iPlayer = gc.getBARBARIAN_PLAYER()
 		if iPlayer < 0: return NullPlayer()
 		return gc.getPlayer(iPlayer)
 		
