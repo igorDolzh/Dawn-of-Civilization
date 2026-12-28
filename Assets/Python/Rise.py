@@ -152,8 +152,55 @@ def cleanupGreatWall():
 	getScenario().greatWall.cleanup()
 
 
+# whether rescheduleBirths has run since the last load; it runs on the first turn rather than in
+# OnLoad itself, because the saved data may not be restored yet when this module's handler is called
+bBirthsRescheduled = False
+
+
+@handler("OnLoad")
+def resetBirthRescheduling():
+	global bBirthsRescheduled
+	bBirthsRescheduled = False
+
+
+def rescheduleBirths():
+	"""Move a birth that has not happened yet to its date in dBirth, if that date has changed.
+
+	A birth's turn is fixed when the game starts and saved with it, so a date moved in Consts would
+	otherwise only reach new games. Only a birth whose new date is still ahead is moved, and it is
+	given back everything an earlier attempt may have used up, a cancellation included: the date
+	being moved is the decision to try again.
+	"""
+	if SimultaneousStart.enabled():
+		return
+
+	for birth in data.births:
+		iTurn = year(dBirth[birth.iCiv])
+
+		if birth.iTurn == iTurn or until(iTurn) <= 0:
+			continue
+
+		if birth.born or player(birth.iCiv).isAlive() or birth.isHuman():
+			continue
+
+		log.rise("BIRTH RESCHEDULED: %s from turn %d to %d (canceled: %s, slot: %s)", infos.civ(birth.iCiv).getText(), birth.iTurn, iTurn, birth.canceled, birth.iPlayer)
+
+		birth.iTurn = iTurn
+		birth.canceled = False
+		birth.iPlayer = None
+		birth.area = None
+		birth.protectionEnd = None
+		birth.bFlip = False
+		birth.bSwitch = False
+
+
 @handler("BeginGameTurn")
 def checkBirths():
+	global bBirthsRescheduled
+	if not bBirthsRescheduled:
+		bBirthsRescheduled = True
+		rescheduleBirths()
+	
 	for birth in data.births:
 		checkBirth(birth)
 
@@ -843,8 +890,13 @@ class Birth(object):
 	
 		iUntilBirth = until(self.iTurn)
 		
-		if iUntilBirth == turns(5) or (scenarioStart() and self.iTurn - turns(5) < scenarioStartTurn()):
+		# within five turns either side rather than on exactly the fifth before: a birth whose
+		# preparation turn passed without it - rescheduled closer than that, or missed for any other
+		# reason - would otherwise never get a slot and never be born. Not further past than that,
+		# so that births long overdue do not all arrive together on one turn
+		if (-turns(5) <= iUntilBirth <= turns(5) and self.iPlayer is None) or (scenarioStart() and self.iTurn - turns(5) < scenarioStartTurn()):
 			if not self.canSpawn():
+				log.rise("BIRTH CANCELED: conditions not satisfied: %s", infos.civ(self.iCiv).getText())
 				self.canceled = True
 				return
 			
@@ -852,6 +904,8 @@ class Birth(object):
 
 			if self.canceled:
 				return
+			
+			log.rise("BIRTH PREPARED: %s in slot %d, born in %d turns", infos.civ(self.iCiv).getText(), self.iPlayer, iUntilBirth)
 			
 			self.prepare()
 			self.protect()
@@ -881,6 +935,7 @@ class Birth(object):
 			# the half it already placed.
 			self.born = True
 			self.birth()
+			log.rise("BIRTH: %s", infos.civ(self.iCiv).getText())
 			self.checkSwitch()
 		elif -turns(3) <= iUntilBirth <= 0 and not scenarioStart():
 			self.checkFlip()
