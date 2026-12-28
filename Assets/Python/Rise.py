@@ -717,7 +717,7 @@ class Birth(object):
 				plot.resetBirthProtected()
 				
 	def assignAdditionalTechs(self):
-		if self.iCiv == iChina and scenario() == i3000BC and not self.isHuman():
+		if self.iCiv == iChina and scenario() == i3000BC and not self.isHuman() and not SimultaneousStart.enabled():
 			self.team.setHasTech(iAlloys, True, self.iPlayer, False, False)
 	
 	def assignAttributes(self):

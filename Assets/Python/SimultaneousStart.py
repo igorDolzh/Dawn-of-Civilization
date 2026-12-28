@@ -124,10 +124,13 @@ lSimultaneousCivs = [
 
 ### THE TECHNOLOGY ###
 
-# Everyone starts at the end of the Renaissance: the earliest point at which a simultaneous world
-# start makes sense, because it is the first era in which every civilization can reach every other.
-# Earlier and the Americas and Australia are alone on their maps until someone invents a ship.
-iStartingEra = iRenaissance
+# Everyone starts with no technology at all, as the first civilizations did in 3000 BC, and the
+# whole tree is researched from the beginning. None rather than an era: even the Ancient era would
+# hand out a column of technologies nobody has discovered yet.
+#
+# The cost is that the Americas and Australia are alone on their maps until someone invents a ship.
+# That is history's own opening, and the reason the roster can begin level at all.
+iStartingEra = None
 
 
 # The one civilization out of its time, when the advanced option is on. Everyone else drops to
@@ -150,7 +153,7 @@ def techsUpTo(iEra):
 
 
 def startingEra(iPlayer):
-	"""Which era this civilization begins in."""
+	"""Which era this civilization begins in, or None for no technology at all."""
 	if not advancedEnabled():
 		return iStartingEra
 
@@ -181,9 +184,14 @@ def grantStartingTechs(iCiv):
 	if iPlayer < 0:
 		return
 
+	iEra = startingEra(iPlayer)
+
+	if iEra is None:
+		return
+
 	tPlayer = team(iPlayer)
 
-	for iTech in techsUpTo(startingEra(iPlayer)):
+	for iTech in techsUpTo(iEra):
 		if not tPlayer.isHasTech(iTech):
 			tPlayer.setHasTech(iTech, True, iPlayer, False, False)
 
@@ -268,8 +276,12 @@ def describeConfiguration():
 	if advancedEnabled():
 		sAdvanced = ", one of them at %s" % infos.era(iAdvancedEra).getText()
 
-	report("on - %d civilizations at %s%s." % (
-		len(lSimultaneousCivs), infos.era(iStartingEra).getText(), sAdvanced), iGreen)
+	if iStartingEra is None:
+		sStart = "with no technology"
+	else:
+		sStart = "at %s" % infos.era(iStartingEra).getText()
+
+	report("on - %d civilizations %s%s." % (len(lSimultaneousCivs), sStart, sAdvanced), iGreen)
 
 
 def report(sText, iColor):

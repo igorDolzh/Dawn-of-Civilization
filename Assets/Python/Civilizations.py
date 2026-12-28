@@ -2,6 +2,8 @@ from Core import *
 
 from Events import events, handler
 
+import SimultaneousStart
+
 
 ### Unit spawn functions ###
 
@@ -138,7 +140,12 @@ class Civilization(object):
 		if self.iGold is not None:
 			self.player.changeGold(scale(self.iGold))
 		
-		if self.iStateReligion is not None:
+		# a simultaneous start begins everyone level, with no technology, so nothing a civilization
+		# is given here for its historical date applies: not its technologies, not the civics and
+		# religion those would unlock, and not the advanced start points it could spend on them
+		bSimultaneous = SimultaneousStart.enabled()
+		
+		if self.iStateReligion is not None and not bSimultaneous:
 			iOldStateReligion = self.player.getStateReligion()
 			iNewStateReligion = self.iStateReligion
 			
@@ -152,13 +159,13 @@ class Civilization(object):
 				self.player.setLastStateReligion(iNewStateReligion)
 				events.fireEvent("playerChangeStateReligion", self.player.getID(), iNewStateReligion, iOldStateReligion)
 		
-		if self.techs:
+		if self.techs and not bSimultaneous:
 			for iTech in self.techs:
 				self.team.setHasTech(iTech, True, self.player.getID(), False, False)
 			
 			self.player.setStartingEra(self.player.getCurrentEra())
 		
-		for iCivic in self.lCivics:
+		for iCivic in (not bSimultaneous and self.lCivics or []):
 			self.player.setCivics(infos.civic(iCivic).getCivicOptionType(), iCivic)
 			
 		for iEnemy in self.lEnemies:
@@ -177,7 +184,7 @@ class Civilization(object):
 		return infos.religion(iReligion).getTechPrereq() in self.techs
 	
 	def advancedStart(self):
-		if self.iAdvancedStartPoints is not None:
+		if self.iAdvancedStartPoints is not None and not SimultaneousStart.enabled():
 			self.player.setAdvancedStartPoints(scale(self.iAdvancedStartPoints))
 			
 			if not self.player.isHuman():
