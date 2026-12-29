@@ -256,3 +256,145 @@ def holdings(iOwner):
 				dBonuses[iBonus] = dBonuses.get(iBonus, 0) + 1
 
 	return dBonuses
+
+
+### AI ###
+
+# The worker AI in the DLL chooses what to build by what the improvement yields, and the
+# cultivation marker yields nothing - it is gone the turn after it is finished. So the AI never
+# cultivated: the value of the works is the resource that grows afterwards, which the DLL cannot
+# see. These turns send its idle workers to do it instead.
+
+# how often each AI considers it, before scaling to the game speed; staggered between players
+iAICultivationInterval = 3
+
+# how many works an AI keeps going at once, one for this many cities
+iCitiesPerCultivation = 5
+
+# how far an idle worker is sent, in plots
+iAICultivationRange = 8
+
+
+def cultivationBuild():
+	return gc.getInfoTypeForString("BUILD_CULTIVATION")
+
+
+@handler("BeginGameTurn")
+def assignAICultivation(iGameTurn):
+	"""Send idle AI workers to cultivate tiles their empire would profit from.
+
+	Only what a human would do with the button: a grassland or plains tile inside a city's reach,
+	with no resource, that something the empire already keeps would grow on unaided. The tile may
+	be bare or farmed - a farm is rebuilt in a few turns, the resource stays for good - but nothing
+	else is given up for it.
+	"""
+	iBuild = cultivationBuild()
+	if iBuild < 0:
+		return
+
+	iInterval = max(1, turns(iAICultivationInterval))
+
+	for iPlayer in players.major().alive():
+		if player(iPlayer).isHuman():
+			continue
+
+		if (iGameTurn + iPlayer) % iInterval != 0:
+			continue
+
+		try:
+			assignCultivation(iPlayer, iBuild)
+		except Exception, e:
+			trace("AI cultivation for player %d failed: %s" % (iPlayer, e))
+
+
+def assignCultivation(iPlayer, iBuild):
+	iCities = player(iPlayer).getNumCities()
+	if iCities == 0:
+		return
+
+	workers = units.owner(iPlayer).where(lambda unit: unit.getUnitAIType() == UnitAITypes.UNITAI_WORKER)
+	if not workers:
+		return
+
+	iOngoing = workers.where(lambda unit: isCultivating(unit, iBuild)).count()
+	iWanted = max(1, iCities / iCitiesPerCultivation) - iOngoing
+	if iWanted <= 0:
+		return
+
+	idle = [unit for unit in workers if unit.getGroup().getNumUnits() == 1 and unit.getGroup().getLengthMissionQueue() == 0]
+	if not idle:
+		return
+
+	held = holdings(iPlayer)
+	available = [iBonus for iBonus in lCultivable if held.get(iBonus, 0) > 0 or player(iPlayer).getNumAvailableBonuses(iBonus) > 0]
+	if not available:
+		return
+
+	# worked tiles first: a resource there pays from the turn it grows
+	targets = sorted(cultivationTargets(iPlayer, available), key=lambda p: not p.isBeingWorked())
+
+	for target in targets:
+		if iWanted <= 0 or not idle:
+			break
+
+		worker = closestWorker(idle, target, iBuild)
+		if worker is None:
+			continue
+
+		x, y = location(target)
+		mission(worker, MissionTypes.MISSION_MOVE_TO, (x, y), iMissionAI=MissionAITypes.MISSIONAI_BUILD, missionAIPlot=target)
+		mission(worker, MissionTypes.MISSION_BUILD, iBuild, bAppend=True, iMissionAI=MissionAITypes.MISSIONAI_BUILD, missionAIPlot=target)
+		trace("player %d sends worker at (%d, %d) to cultivate (%d, %d)" % (iPlayer, worker.getX(), worker.getY(), x, y))
+
+		idle.remove(worker)
+		iWanted -= 1
+
+
+def isCultivating(unit, iBuild):
+	group = unit.getGroup()
+	for i in range(group.getLengthMissionQueue()):
+		if group.getMissionType(i) == MissionTypes.MISSION_BUILD and group.getMissionData1(i) == iBuild:
+			return True
+	return False
+
+
+def cultivationTargets(iPlayer, available):
+	targets = []
+	seen = set()
+
+	for city in cities.owner(iPlayer):
+		for i in range(21):
+			p = city.getCityIndexPlot(i)
+
+			if not p or p.isNone():
+				continue
+
+			tile = location(p)
+			if tile in seen:
+				continue
+			seen.add(tile)
+
+			if p.getOwner() != iPlayer or p.isCity() or p.isWater():
+				continue
+
+			if p.getBonusType(-1) >= 0:
+				continue
+
+			if p.getImprovementType() not in [-1, iFarm]:
+				continue
+
+			if any(p.canHaveBonus(iBonus, True) for iBonus in available):
+				targets.append(p)
+
+	return targets
+
+
+def closestWorker(idle, target, iBuild):
+	# same landmass rather than a path: the path finder is not reachable from Python, and a worker
+	# that cannot get there gives up the move and is back with the DLL on its next turn
+	candidates = [unit for unit in idle if unit.plot().getArea() == target.getArea() and distance(unit, target) <= iAICultivationRange and unit.canBuild(target, iBuild, False)]
+	if not candidates:
+		return None
+
+	candidates.sort(key=lambda unit: distance(unit, target))
+	return candidates[0]
