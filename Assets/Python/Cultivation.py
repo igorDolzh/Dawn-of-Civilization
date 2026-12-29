@@ -281,7 +281,7 @@ def cultivationBuild():
 
 @handler("BeginGameTurn")
 def assignAICultivation(iGameTurn):
-	"""Send idle AI workers to cultivate tiles their empire would profit from.
+	"""Send AI workers to cultivate tiles their empire would profit from.
 
 	Only what a human would do with the button: a grassland or plains tile inside a city's reach,
 	with no resource, that something the empire already keeps would grow on unaided. The tile may
@@ -314,30 +314,42 @@ def assignCultivation(iPlayer, iBuild):
 
 	workers = units.owner(iPlayer).where(lambda unit: unit.getUnitAIType() == UnitAITypes.UNITAI_WORKER)
 	if not workers:
+		trace("player %d: no workers" % iPlayer)
 		return
 
 	iOngoing = workers.where(lambda unit: isCultivating(unit, iBuild)).count()
 	iWanted = max(1, iCities / iCitiesPerCultivation) - iOngoing
 	if iWanted <= 0:
+		trace("player %d: %d works already under way" % (iPlayer, iOngoing))
 		return
 
-	idle = [unit for unit in workers if unit.getGroup().getNumUnits() == 1 and unit.getGroup().getLengthMissionQueue() == 0]
-	if not idle:
+	# Not only idle workers: there are none to be had. The DLL gives a worker its next job in the
+	# same turn it finishes the last, so by the start of a turn every one of them is under orders,
+	# and waiting for an idle one meant waiting forever. A worker that is reassigned loses nothing
+	# but time - the progress on a half-built improvement stays on its plot for whoever comes next.
+	free = [unit for unit in workers if unit.getGroup().getNumUnits() == 1 and not isCultivating(unit, iBuild)]
+	if not free:
+		trace("player %d: no worker free to send" % iPlayer)
 		return
 
 	held = holdings(iPlayer)
 	available = [iBonus for iBonus in lCultivable if held.get(iBonus, 0) > 0 or player(iPlayer).getNumAvailableBonuses(iBonus) > 0]
 	if not available:
+		trace("player %d: keeps nothing that can be cultivated" % iPlayer)
 		return
 
 	# worked tiles first: a resource there pays from the turn it grows
 	targets = sorted(cultivationTargets(iPlayer, available), key=lambda p: not p.isBeingWorked())
+	if not targets:
+		trace("player %d: no tile to cultivate" % iPlayer)
+		return
 
+	iSent = 0
 	for target in targets:
-		if iWanted <= 0 or not idle:
+		if iWanted <= 0 or not free:
 			break
 
-		worker = closestWorker(idle, target, iBuild)
+		worker = closestWorker(free, target, iBuild)
 		if worker is None:
 			continue
 
@@ -346,8 +358,12 @@ def assignCultivation(iPlayer, iBuild):
 		mission(worker, MissionTypes.MISSION_BUILD, iBuild, bAppend=True, iMissionAI=MissionAITypes.MISSIONAI_BUILD, missionAIPlot=target)
 		trace("player %d sends worker at (%d, %d) to cultivate (%d, %d)" % (iPlayer, worker.getX(), worker.getY(), x, y))
 
-		idle.remove(worker)
+		free.remove(worker)
 		iWanted -= 1
+		iSent += 1
+
+	if not iSent:
+		trace("player %d: %d tiles to cultivate, but no worker within %d plots can" % (iPlayer, len(targets), iAICultivationRange))
 
 
 def isCultivating(unit, iBuild):
@@ -389,12 +405,26 @@ def cultivationTargets(iPlayer, available):
 	return targets
 
 
-def closestWorker(idle, target, iBuild):
+def busyness(unit):
+	"""How much is lost by reassigning this worker: nothing if it has no orders, little if it is
+	only on its way somewhere, most if it is in the middle of building."""
+	group = unit.getGroup()
+
+	if group.getLengthMissionQueue() == 0:
+		return 0
+
+	if group.getMissionType(0) in [MissionTypes.MISSION_MOVE_TO, MissionTypes.MISSION_ROUTE_TO]:
+		return 1
+
+	return 2
+
+
+def closestWorker(free, target, iBuild):
 	# same landmass rather than a path: the path finder is not reachable from Python, and a worker
 	# that cannot get there gives up the move and is back with the DLL on its next turn
-	candidates = [unit for unit in idle if unit.plot().getArea() == target.getArea() and distance(unit, target) <= iAICultivationRange and unit.canBuild(target, iBuild, False)]
+	candidates = [unit for unit in free if unit.plot().getArea() == target.getArea() and distance(unit, target) <= iAICultivationRange and unit.canBuild(target, iBuild, False)]
 	if not candidates:
 		return None
 
-	candidates.sort(key=lambda unit: distance(unit, target))
+	candidates.sort(key=lambda unit: (busyness(unit), distance(unit, target)))
 	return candidates[0]
